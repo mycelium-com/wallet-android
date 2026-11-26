@@ -97,14 +97,12 @@ class TxTest {
     }
 
     @Test
-    fun `getPendingTokenTransfer decodes regardless of outer to field`() {
-        // Blockbook synthesizes vout[0] as token recipient (not contract) for
-        // ERC20 transfers, so the function must not gate on tx.to matching the
-        // contract address. Caller scopes to the relevant contract.
+    fun `getPendingTokenTransfer ignores a tx whose to is not this contract`() {
+        // Verified 2026-11-26 on the mainnet Blockbook: for pending ERC20 txs vout[0]
+        // is the contract. Decoding regardless of `to` booked any transfer(owner, x) on
+        // any contract (a scam token) as a pending transfer of every enabled token.
         val tx = mapper.readValue(buildTxJson(to = recipientAddress), Tx::class.java)
-        val transfer = tx.getPendingTokenTransfer(contractAddress, ownerAddress)
-        assertNotNull(transfer)
-        assertEquals(BigInteger("50000000"), transfer!!.value)
+        assertNull(tx.getPendingTokenTransfer(contractAddress, ownerAddress))
     }
 
     @Test

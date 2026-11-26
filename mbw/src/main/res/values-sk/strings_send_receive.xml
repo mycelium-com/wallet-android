@@ -66,13 +66,13 @@
     <string name="fee_is_zero">Transakcia sa možno nikdy neuskutoční!</string>
     <string name="foreign_addresses">Adresár</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium používa 90 000 jednotiek ako predvolený maximálny Gas Limit kvôli zložitosti spracovania ERC-20 transakcií.\n\nPriemerné množstvo gasu spotrebovaného baníkmi pri každej transakcii je ~ 55 500 jednotiek.\n\nMôžete nastaviť nižší Gas Limit, ale Mycelium nemôže zaručiť, že transakcia bude spracovaná za takýchto podmienok.</string>
+    <string name="gas_limit_erc20_info">Mycelium používa 200 000 jednotiek ako predvolený maximálny Gas Limit kvôli zložitosti spracovania ERC-20 transakcií.\n\nPriemerné množstvo gasu spotrebovaného baníkmi pri každej transakcii je ~ 55 500 jednotiek.\n\nMôžete nastaviť nižší Gas Limit, ale Mycelium nemôže zaručiť, že transakcia bude spracovaná za takýchto podmienok.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Minimálny gas limit pre transakcie v sieti Ethereum je 21 000 jednotiek.</string>
     <string name="gas_limit_helper">Min. 21 000 jednotiek</string>
     <string name="gas_limit_info_desc">Maximálne množstvo gasu poskytnuté na transakciu. Pre bežné ETH prevody je hodnota 21 000.\nPre kontrakt je táto hodnota vyššia a obmedzená limitom gasu bloku.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Nastavili ste gas limit pod 90 000 jednotiek. Pre sieť Ethereum to nemusí stačiť na spracovanie vašej transakcie, pričom Gas bude aj tak použitý.</string>
+    <string name="gas_limit_warning">Nastavili ste gas limit pod 200 000 jednotiek. Pre sieť Ethereum to nemusí stačiť na spracovanie vašej transakcie, pričom Gas bude aj tak použitý.</string>
     <string name="gas_price">Cena Gasu</string>
     <string name="gas_used">Použitý Gas</string>
     <string name="given_rates_includes_transaction_fee">Daný kurz zahŕňa poplatok za transakciu</string>
@@ -119,7 +119,7 @@
     <string name="miner_fee_custom_desc">Pri vlastnom poplatku nevieme, ako dlho transakcia potrvá</string>
     <string name="miner_fee_economic_desc">Upozornenie: Použitie ekonomického poplatku baníkovi môže trvať veľmi dlho na potvrdenie. Použite na vlastné riziko.</string>
     <string name="miner_fee_economic_name">Ekonomický</string>
-    <string name="miner_fee_erc20_info">Všetky transakcie v sieti Ethereum vyžadujú ETH na zaplatenie poplatku baníkovi. Poplatok baníkovi = Gas Limit * Cena Gasu (Gwei/Gas)\n\nNa poskytnutie najvyššieho možného odhadu poplatku baníkovi Mycelium používa 90 000 jednotiek ako predvolený maximálny Gas Limit kvôli zložitosti spracovania ERC-20 transakcií.\n\nPriemerné množstvo gasu spotrebovaného baníkmi pri každej transakcii je ~ 55 500 jednotiek.\n\nSkutočný poplatok môže byť nižší alebo rovnaký v závislosti od množstva gasu použitého na spracovanie transakcie.</string>
+    <string name="miner_fee_erc20_info">Všetky transakcie v sieti Ethereum vyžadujú ETH na zaplatenie poplatku baníkovi. Poplatok baníkovi = Gas Limit * Cena Gasu (Gwei/Gas)\n\nNa poskytnutie najvyššieho možného odhadu poplatku baníkovi Mycelium používa 200 000 jednotiek ako predvolený maximálny Gas Limit kvôli zložitosti spracovania ERC-20 transakcií.\n\nPriemerné množstvo gasu spotrebovaného baníkmi pri každej transakcii je ~ 55 500 jednotiek.\n\nSkutočný poplatok môže byť nižší alebo rovnaký v závislosti od množstva gasu použitého na spracovanie transakcie.</string>
     <string name="miner_fee_erc20_info_title">Poplatok baníkovi (ERC-20)</string>
     <string name="miner_fee_lowprio_desc">Upozornenie: Použitie nízkoprioritného poplatku je experimentálne a môže viesť k transakciám, ktoré sa nikdy nepotvrdia. Použite na vlastné riziko.</string>
     <string name="miner_fee_lowprio_name">Nízka priorita</string>
@@ -238,4 +238,5 @@
     <string name="warning_delete_unconfirmed_transaction">UPOZORNENIE: Týmto sa transakcia odstráni iba z lokálnej aplikácie. Táto funkcia nemôže transakciu vrátiť späť a nemôže zabrániť jej potvrdeniu. Je užitočná iba ak sieť na transakciu už zabudla, pretože sa dlho nepotvrdila. V takom prípade ju môžete odstrániť pre opätovný prístup k prostriedkom. Po vykonaní budete musieť synchronizovať. Ak sieť stále pozná transakciu, hneď po synchronizácii sa zobrazí znova.\\n\\nChcete odstrániť transakciu z lokálnej cache?</string>
     <string name="what_is_address_type">Čo je typ adresy?</string>
     <string name="what_is_address_type_description"><![CDATA[Existujú tri formáty Bitcoin adries:<p><b>P2PKH – Legacy</b>, začínajúce "%1$s".</p><p><b>P2SH – kompatibilné so SegWit</b>, začínajúce "%2$s". Toto je predvolené.</p><p><b>Bech32 – natívne SegWit</b>, začínajúce "%3$s".</p><p>Použite buď <b>P2SH</b> alebo <b>Bech32</b> na prijímanie prostriedkov, ak by ste v budúcnosti chceli odosielať SegWit transakcie s nízkym poplatkom.</p><p>Bech32 je najnovší a najefektívnejší štandard, ale nie je ešte široko prijatý, takže nie každý vám naň môže poslať bitcoiny. Keďže Bech32 ešte nie je široko používaný, mohlo by byť pre analytikov blockchainu o niečo jednoduchšie odhaliť váš tok hotovosti.</p>]]></string>
+    <string name="eth_send_will_revert">Príjemca túto transakciu odmieta: zlyhá a sieťový poplatok prepadne. Ak ste si istí, nastavte limit gasu ručne v časti Rozšírené.</string>
 </resources>

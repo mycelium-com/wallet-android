@@ -154,7 +154,11 @@ class ModernMain : AppCompatActivity(), BackHandler {
         supportActionBar?.let {
             it.setDisplayShowTitleEnabled(false)
             it.setDisplayShowHomeEnabled(true)
-            it.setIcon(R.drawable.action_bar_logo)
+            // VIP exchange is disabled, but users who already had VIP keep the VIP logo
+            it.setIcon(
+                if (userRepository.wasVip) R.drawable.action_bar_logo_vip
+                else R.drawable.action_bar_logo
+            )
         }
         window.setBackgroundDrawableResource(R.drawable.background_main)
 
@@ -195,8 +199,9 @@ class ModernMain : AppCompatActivity(), BackHandler {
         mTabsAdapter!!.addTab(mBalanceTab!!, BalanceMasterFragment::class.java, null, TAB_BALANCE)
         mTransactionsTab = binding.pagerTabs.newTab().setText(getString(R.string.tab_transactions))
         mTabsAdapter!!.addTab(mTransactionsTab!!, TransactionHistoryFragment::class.java, null, TAB_HISTORY)
-        mVipTab = binding.pagerTabs.newTab().setText(getString(R.string.tab_vip))
-        mTabsAdapter!!.addTab(mVipTab!!, VipFragment::class.java, null, TAB_VIP)
+        // VIP exchange disabled
+        // mVipTab = binding.pagerTabs.newTab().setText(getString(R.string.tab_vip))
+        // mTabsAdapter!!.addTab(mVipTab!!, VipFragment::class.java, null, TAB_VIP)
 
         if (getPartnersLocalized()?.isActive() == true) {
             mRecommendationsTab =
@@ -248,14 +253,15 @@ class ModernMain : AppCompatActivity(), BackHandler {
         lifecycleScope.launchWhenResumed {
             ChangeLog.showIfNewVersion(this@ModernMain, supportFragmentManager)
         }
-        lifecycleScope.launch {
-            userRepository.statusFlow.collect { status ->
-                val icon =
-                    if (status.isVIP()) R.drawable.action_bar_logo_vip
-                    else R.drawable.action_bar_logo
-                supportActionBar?.setIcon(icon)
-            }
-        }
+        // VIP exchange disabled: status is always REGULAR; the logo is chosen once from wasVip above
+        // lifecycleScope.launch {
+        //     userRepository.statusFlow.collect { status ->
+        //         val icon =
+        //             if (status.isVIP()) R.drawable.action_bar_logo_vip
+        //             else R.drawable.action_bar_logo
+        //         supportActionBar?.setIcon(icon)
+        //     }
+        // }
         addMenuProvider(MenuImpl())
         checkPushPermission({}, {
             ActivityCompat.requestPermissions(

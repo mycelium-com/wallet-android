@@ -139,7 +139,7 @@
         Todas as transações da rede Ethereum exigem ETH para pagar a taxa de minerador.
         Taxa de Minerador = Gas Limit * Gas Price (Gwei/Gas)\n\n
         Para lhe fornecer a estimativa mais alta possível da taxa de minerador, o Mycelium usa por
-        padrão 90 000 unidades como Gas Limit máximo, devido à complexidade do processamento de
+        padrão 200 000 unidades como Gas Limit máximo, devido à complexidade do processamento de
         transações ERC-20.\n\n
         A quantidade média de gas gasto pelos mineradores em cada transação é de ~ 55 500 unidades.\n\n
         A taxa efetiva poderá ser menor ou igual, dependendo da quantidade de gas usada para processar
@@ -149,7 +149,7 @@
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
 
     <string name="gas_limit_erc20_info">
-        O Mycelium usa 90 000 unidades como Gas Limit máximo por padrão, devido à complexidade do
+        O Mycelium usa 200 000 unidades como Gas Limit máximo por padrão, devido à complexidade do
         processamento de transações ERC-20.\n\n
         A quantidade média de gas gasto pelos mineradores em cada transação é de ~ 55 500 unidades.\n\n
         Pode definir um Gas Limit inferior, mas o Mycelium não garante que a transação seja processada
@@ -159,7 +159,7 @@
     <string name="gas_limit_helper">Mínimo 21 000 unidades</string>
 
     <string name="gas_limit_warning">
-        Definiu um Gas Limit abaixo de 90 000 unidades. Pode não ser suficiente para a rede Ethereum
+        Definiu um Gas Limit abaixo de 200 000 unidades. Pode não ser suficiente para a rede Ethereum
         processar a sua transação, enquanto o Gas ainda será consumido.
     </string>
     <string name="gas_limit_error">
@@ -326,4 +326,5 @@
     <string name="tx_status_replaced">Substituída</string>
     <string name="what_is_address_type">O que é um tipo de endereço?</string>
     <string name="what_is_address_type_description"><![CDATA[Existem três formatos de endereço Bitcoin:<p><b>P2PKH – Legacy</b>, começando com \"%1$s\".</p><p><b>P2SH – SegWit compatível</b>, começando com \"%2$s\". Este é o padrão.</p><p><b>Bech32 – SegWit nativo</b>, começando com \"%3$s\".</p><p>Use <b>P2SH</b> ou <b>Bech32</b> para receber fundos se quiser enviar transações SegWit de baixa taxa no futuro.</p><p>Bech32 é o padrão mais novo e econômico, mas ainda não é amplamente adotado, então nem todos podem enviar bitcoins para ele. Como o Bech32 ainda não é amplamente usado, pode ser um pouco mais fácil para analistas de blockchain descobrirem seu fluxo de caixa.</p>]]></string>
+    <string name="eth_send_will_revert">O destinatário rejeita esta transação: ela falharia e a taxa de rede seria perdida. Se tiver certeza, defina o limite de gás manualmente em Avançado.</string>
 </resources>

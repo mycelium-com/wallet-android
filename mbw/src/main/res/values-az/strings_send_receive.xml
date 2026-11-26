@@ -82,13 +82,13 @@
     <string name="fee_is_zero">Tranzaksiya heç vaxt baş verməyə bilər!</string>
     <string name="foreign_addresses">Ünvan kitabı</string>
     <string name="gas_limit">Qaz limiti</string>
-    <string name="gas_limit_erc20_info">Mycelium ERC-20 tranzaksiyalarının emal mürəkkəbliyinə görə default maksimum Qaz Limiti olaraq 90 000 vahid istifadə edir.\n\nMaynerlərin hər tranzaksiyaya sərf etdiyi orta qaz miqdarı ~ 55 500 vahiddir.\n\nDaha aşağı Qaz Limiti təyin edə bilərsiniz, lakin Mycelium tranzaksiyanın belə şərtlər altında emal ediləcəyinə zəmanət vermir.</string>
+    <string name="gas_limit_erc20_info">Mycelium ERC-20 tranzaksiyalarının emal mürəkkəbliyinə görə default maksimum Qaz Limiti olaraq 200 000 vahid istifadə edir.\n\nMaynerlərin hər tranzaksiyaya sərf etdiyi orta qaz miqdarı ~ 55 500 vahiddir.\n\nDaha aşağı Qaz Limiti təyin edə bilərsiniz, lakin Mycelium tranzaksiyanın belə şərtlər altında emal ediləcəyinə zəmanət vermir.</string>
     <string name="gas_limit_erc20_info_title">Qaz Limiti (ERC-20)</string>
     <string name="gas_limit_error">Ethereum şəbəkə tranzaksiyaları üçün minimum qaz limiti 21 000 vahiddir.</string>
     <string name="gas_limit_helper">Min 21 000 vahid</string>
     <string name="gas_limit_info_desc">Tranzaksiya üçün təmin edilən maksimum qaz miqdarı. Normal ETH köçürmələri üçün dəyər 21,000-dir.\nKontrakt üçün bu dəyər daha yüksəkdir və blok qaz limiti ilə məhdudlaşır.</string>
     <string name="gas_limit_info_title">Qaz Limiti</string>
-    <string name="gas_limit_warning">Qaz limitini 90 000 vahiddən aşağı təyin etmisiniz. Bu, Ethereum şəbəkəsinin tranzaksiyanızı emal etməsi üçün kifayət olmaya bilər, lakin Qaz hələ də istifadə olunacaq.</string>
+    <string name="gas_limit_warning">Qaz limitini 200 000 vahiddən aşağı təyin etmisiniz. Bu, Ethereum şəbəkəsinin tranzaksiyanızı emal etməsi üçün kifayət olmaya bilər, lakin Qaz hələ də istifadə olunacaq.</string>
     <string name="gas_price">Qaz qiyməti</string>
     <string name="gas_used">İstifadə olunan qaz</string>
     <string name="given_rates_includes_transaction_fee">Verilən məzənnəyə tranzaksiya komissiyası daxildir</string>
@@ -139,7 +139,7 @@
     <string name="miner_fee_custom_desc">Xüsusi komissiya ilə tranzaksiyanın nə qədər çəkəcəyini bilmirik</string>
     <string name="miner_fee_economic_desc">Xəbərdarlıq: Qənaətli mayner komissiyasından istifadə təsdiqləmə üçün çox uzun vaxt apara bilər. Öz riskinizlə istifadə edin.</string>
     <string name="miner_fee_economic_name">Qənaətli</string>
-    <string name="miner_fee_erc20_info">Bütün Ethereum şəbəkə tranzaksiyaları mayner komissiyasını ödəmək üçün ETH tələb edir. Mayner Komissiyası = Qaz Limiti * Qaz Qiyməti (Gwei/Qaz)\n\nSizə mümkün ən yüksək mayner komissiya qiymətləndirməsi təqdim etmək üçün Mycelium ERC-20 tranzaksiyalarının emal mürəkkəbliyinə görə default maksimum Qaz Limiti olaraq 90 000 vahid istifadə edir.\n\nMaynerlərin hər tranzaksiyaya sərf etdiyi orta qaz miqdarı ~ 55 500 vahiddir.\n\nFaktiki komissiya tranzaksiyanı emal etmək üçün istifadə olunan qaz miqdarına bağlı olaraq daha az və ya bərabər ola bilər.</string>
+    <string name="miner_fee_erc20_info">Bütün Ethereum şəbəkə tranzaksiyaları mayner komissiyasını ödəmək üçün ETH tələb edir. Mayner Komissiyası = Qaz Limiti * Qaz Qiyməti (Gwei/Qaz)\n\nSizə mümkün ən yüksək mayner komissiya qiymətləndirməsi təqdim etmək üçün Mycelium ERC-20 tranzaksiyalarının emal mürəkkəbliyinə görə default maksimum Qaz Limiti olaraq 200 000 vahid istifadə edir.\n\nMaynerlərin hər tranzaksiyaya sərf etdiyi orta qaz miqdarı ~ 55 500 vahiddir.\n\nFaktiki komissiya tranzaksiyanı emal etmək üçün istifadə olunan qaz miqdarına bağlı olaraq daha az və ya bərabər ola bilər.</string>
     <string name="miner_fee_erc20_info_title">Mayner Komissiyası (ERC-20)</string>
     <string name="miner_fee_label">Mayner komissiyaları</string>
     <string name="miner_fee_lowprio_desc">Xəbərdarlıq: Aşağı prioritet komissiya qrafikindən istifadə eksperimentaldır və heç vaxt təsdiqlənməyən tranzaksiyalara səbəb ola bilər. Öz riskinizlə istifadə edin.</string>
@@ -287,4 +287,5 @@
     <string name="warning_delete_unconfirmed_transaction">XƏBƏRDARLIQ: Bu yalnız tranzaksiyanı yerli tətbiqdən siləcək. Bu funksiya tranzaksiyanı geri qaytara bilməz və təsdiqlənməsinin qarşısını ala bilməz. Yalnız şəbəkə uzun müddət təsdiqlənmədiyi üçün tranzaksiyanı artıq unutmuşsa faydalıdır. Bu halda vəsaitlərə yenidən giriş əldə etmək üçün onu silə bilərsiniz. Bunu etdikdən sonra sinxronizasiya etməlisiniz. Şəbəkə hələ də tranzaksiyanı bilirsə, sinxronizasiyadan dərhal sonra yenidən görünəcək.\\n\\nTranzaksiyanı yerli keşdən silmək istəyirsiniz?</string>
     <string name="what_is_address_type">Ünvan tipi nədir?</string>
     <string name="what_is_address_type_description"><![CDATA[Üç Bitcoin ünvan formatı var:<p><b>P2PKH – Legacy</b>, "%1$s" ilə başlayır.</p><p><b>P2SH – SegWit uyğun</b>, "%2$s" ilə başlayır. Bu defoltdur.</p><p><b>Bech32 – SegWit native</b>, "%3$s" ilə başlayır.</p><p>Gələcəkdə aşağı komissiyalı SegWit tranzaksiyaları göndərmək istəyirsinizsə vəsait almaq üçün ya <b>P2SH</b>, ya da <b>Bech32</b> istifadə edin.</p><p>Bech32 ən yeni və ən sərfəli standartdır, lakin hələ geniş şəkildə tətbiq edilməyib, ona görə də hər kəs ona bitcoin göndərə bilməz. Bech32 hələ geniş şəkildə istifadə edilmədiyindən, blokçeyn analitiklərinin pul axınınızı kəşf etməsi bir az daha asan ola bilər.</p>]]></string>
+    <string name="eth_send_will_revert">Alıcı bu əməliyyatı rədd edir: əməliyyat uğursuz olacaq və şəbəkə komissiyası itəcək. Əminsinizsə, qaz limitini Ətraflı bölməsində əl ilə təyin edin.</string>
 </resources>

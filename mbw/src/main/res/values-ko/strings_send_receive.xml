@@ -68,13 +68,13 @@
     <string name="fee_is_zero">거래가 영원히 진행되지 않을 수 있습니다!</string>
     <string name="foreign_addresses">주소록</string>
     <string name="gas_limit">가스 한도</string>
-    <string name="gas_limit_erc20_info">Mycelium은 ERC-20 거래 처리의 복잡성으로 인해 기본 최대 가스 한도로 90 000 단위를 사용합니다.\n\n채굴자가 각 거래에 소비하는 평균 가스량은 약 55 500 단위입니다.\n\n더 낮은 가스 한도를 설정할 수 있지만 Mycelium은 그러한 조건에서 거래가 처리될 것을 보장할 수 없습니다.</string>
+    <string name="gas_limit_erc20_info">Mycelium은 ERC-20 거래 처리의 복잡성으로 인해 기본 최대 가스 한도로 200 000 단위를 사용합니다.\n\n채굴자가 각 거래에 소비하는 평균 가스량은 약 55 500 단위입니다.\n\n더 낮은 가스 한도를 설정할 수 있지만 Mycelium은 그러한 조건에서 거래가 처리될 것을 보장할 수 없습니다.</string>
     <string name="gas_limit_erc20_info_title">가스 한도 (ERC-20)</string>
     <string name="gas_limit_error">Ethereum 네트워크 거래의 최소 가스 한도는 21 000 단위입니다.</string>
     <string name="gas_limit_helper">최소 21 000 단위</string>
     <string name="gas_limit_info_desc">거래에 제공되는 최대 가스량입니다. 일반 ETH 전송의 경우 값은 21,000입니다.\n계약의 경우 이 값은 더 높으며 블록 가스 한도에 의해 제한됩니다.</string>
     <string name="gas_limit_info_title">가스 한도</string>
-    <string name="gas_limit_warning">가스 한도를 90 000 단위 미만으로 설정하셨습니다. Ethereum 네트워크가 거래를 처리하기에 충분하지 않을 수 있으며, 가스는 여전히 사용됩니다.</string>
+    <string name="gas_limit_warning">가스 한도를 200 000 단위 미만으로 설정하셨습니다. Ethereum 네트워크가 거래를 처리하기에 충분하지 않을 수 있으며, 가스는 여전히 사용됩니다.</string>
     <string name="gas_price">가스 가격</string>
     <string name="gas_used">사용된 가스</string>
     <string name="given_rates_includes_transaction_fee">주어진 환율에는 거래 수수료가 포함됩니다</string>
@@ -119,7 +119,7 @@
     <string name="miner_fee_custom_desc">사용자 정의 수수료의 경우 거래에 얼마나 시간이 걸릴지 알 수 없습니다</string>
     <string name="miner_fee_economic_desc">경고: 경제적 채굴자 수수료를 사용하면 확인에 매우 오랜 시간이 걸릴 수 있습니다. 위험을 감수하고 사용하세요.</string>
     <string name="miner_fee_economic_name">경제적</string>
-    <string name="miner_fee_erc20_info">모든 Ethereum 네트워크 거래는 채굴자 수수료를 지불하기 위해 ETH가 필요합니다. 채굴자 수수료 = 가스 한도 * 가스 가격 (Gwei/Gas)\n\n가능한 가장 높은 채굴자 수수료 추정치를 제공하기 위해 Mycelium은 ERC-20 거래 처리의 복잡성으로 인해 기본 최대 가스 한도로 90 000 단위를 사용합니다.\n\n채굴자가 각 거래에 소비하는 평균 가스량은 약 55 500 단위입니다.\n\n실제 수수료는 거래 처리에 사용된 가스량에 따라 더 적거나 같을 수 있습니다.</string>
+    <string name="miner_fee_erc20_info">모든 Ethereum 네트워크 거래는 채굴자 수수료를 지불하기 위해 ETH가 필요합니다. 채굴자 수수료 = 가스 한도 * 가스 가격 (Gwei/Gas)\n\n가능한 가장 높은 채굴자 수수료 추정치를 제공하기 위해 Mycelium은 ERC-20 거래 처리의 복잡성으로 인해 기본 최대 가스 한도로 200 000 단위를 사용합니다.\n\n채굴자가 각 거래에 소비하는 평균 가스량은 약 55 500 단위입니다.\n\n실제 수수료는 거래 처리에 사용된 가스량에 따라 더 적거나 같을 수 있습니다.</string>
     <string name="miner_fee_erc20_info_title">채굴자 수수료 (ERC-20)</string>
     <string name="miner_fee_lowprio_desc">경고: 낮은 우선순위 수수료 일정을 사용하는 것은 실험적이며 거래가 절대 확인되지 않을 수 있습니다. 위험을 감수하고 사용하세요.</string>
     <string name="miner_fee_lowprio_name">낮은 우선순위</string>
@@ -239,4 +239,5 @@
     <string name="warning_delete_unconfirmed_transaction">경고: 이 작업은 로컬 앱에서만 거래를 삭제합니다. 이 기능은 거래를 취소하거나 확인되는 것을 방지할 수 없습니다. 네트워크가 거래를 오랫동안 확인하지 않아 잊은 경우에만 유용합니다. 그 경우 자금에 다시 액세스하기 위해 삭제할 수 있습니다. 이 작업 후 동기화해야 합니다. 네트워크가 여전히 거래를 알고 있다면 동기화 직후 다시 나타납니다.\\n\\n로컬 캐시에서 거래를 삭제하시겠습니까?</string>
     <string name="what_is_address_type">주소 유형이란?</string>
     <string name="what_is_address_type_description"><![CDATA[세 가지 Bitcoin 주소 형식이 있습니다:<p><b>P2PKH – Legacy</b>, "%1$s"로 시작.</p><p><b>P2SH – SegWit 호환</b>, "%2$s"로 시작. 이것이 기본값입니다.</p><p><b>Bech32 – SegWit 네이티브</b>, "%3$s"로 시작.</p><p>향후 저수수료 SegWit 거래를 보내려면 <b>P2SH</b> 또는 <b>Bech32</b>를 사용하여 자금을 받으세요.</p><p>Bech32는 가장 새롭고 비용 효율적인 표준이지만 아직 널리 채택되지 않아 모든 사람이 비트코인을 보낼 수 있는 것은 아닙니다. Bech32가 아직 널리 사용되지 않기 때문에 블록체인 분석가가 자금 흐름을 발견하기가 약간 더 쉬울 수 있습니다.</p>]]></string>
+    <string name="eth_send_will_revert">수신자가 이 거래를 거부합니다. 거래가 실패하고 네트워크 수수료를 잃게 됩니다. 확실하다면 고급 설정에서 가스 한도를 직접 지정하세요.</string>
 </resources>

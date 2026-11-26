@@ -65,13 +65,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[ה-<font color="#4583de">change</font> שלך קטן ממגבלת הפלט של רשת Bitcoin. עמלת הכורה הכוללת תוגדל ל-%s%s!]]></string>
     <string name="fee_is_zero">העסקה אולי לעולם לא תקרה!</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium משתמש ב-90,000 יחידות כברירת מחדל ל-Gas Limit מקסימלי בשל המורכבות של עיבוד עסקאות ERC-20.\n\nכמות הגז הממוצעת המוצאת על ידי כורים בכל עסקה היא ~ 55,500 יחידות.\n\nניתן להגדיר Gas Limit נמוך יותר אך Mycelium אינו יכול להבטיח שהעסקה תעובד בתנאים כאלה.</string>
+    <string name="gas_limit_erc20_info">Mycelium משתמש ב-200,000 יחידות כברירת מחדל ל-Gas Limit מקסימלי בשל המורכבות של עיבוד עסקאות ERC-20.\n\nכמות הגז הממוצעת המוצאת על ידי כורים בכל עסקה היא ~ 55,500 יחידות.\n\nניתן להגדיר Gas Limit נמוך יותר אך Mycelium אינו יכול להבטיח שהעסקה תעובד בתנאים כאלה.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Gas limit מינימלי לעסקאות ברשת Ethereum הוא 21,000 יחידות.</string>
     <string name="gas_limit_helper">מינימום 21,000 יחידות</string>
     <string name="gas_limit_info_desc">הכמות המקסימלית של גז המסופקת לעסקה. עבור העברות ETH רגילות, הערך הוא 21,000.\nעבור חוזה ערך זה גבוה יותר ומוגבל על ידי block gas limit.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">הגדרת gas limit מתחת ל-90,000 יחידות. ייתכן שזה לא יספיק לרשת Ethereum כדי לעבד את העסקה שלך, בעוד שהגז עדיין ינוצל.</string>
+    <string name="gas_limit_warning">הגדרת gas limit מתחת ל-200,000 יחידות. ייתכן שזה לא יספיק לרשת Ethereum כדי לעבד את העסקה שלך, בעוד שהגז עדיין ינוצל.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">גז שנוצל</string>
     <string name="given_rates_includes_transaction_fee">השער הנתון כולל עמלת עסקה</string>
@@ -118,7 +118,7 @@
     <string name="miner_fee_custom_desc">עם העמלה המותאמת אישית איננו יודעים כמה זמן תיקח העסקה</string>
     <string name="miner_fee_economic_desc">אזהרה: שימוש בעמלת כורה כלכלית עשוי לקחת זמן רב מאוד לאישור. השתמש על אחריותך.</string>
     <string name="miner_fee_economic_name">כלכלי</string>
-    <string name="miner_fee_erc20_info">כל עסקאות רשת Ethereum דורשות ETH לתשלום עמלת כורה. עמלת כורה = Gas Limit * Gas Price (Gwei/Gas)\n\nכדי לספק לך את הערכת עמלת הכורה הגבוהה ביותר האפשרית, Mycelium משתמש ב-90,000 יחידות כברירת מחדל ל-Gas Limit מקסימלי בשל המורכבות של עיבוד עסקאות ERC-20.\n\nכמות הגז הממוצעת המוצאת על ידי כורים בכל עסקה היא ~ 55,500 יחידות.\n\nהעמלה בפועל עשויה להיות פחותה או שווה בהתאם לכמות הגז המשמשת לעיבוד העסקה.</string>
+    <string name="miner_fee_erc20_info">כל עסקאות רשת Ethereum דורשות ETH לתשלום עמלת כורה. עמלת כורה = Gas Limit * Gas Price (Gwei/Gas)\n\nכדי לספק לך את הערכת עמלת הכורה הגבוהה ביותר האפשרית, Mycelium משתמש ב-200,000 יחידות כברירת מחדל ל-Gas Limit מקסימלי בשל המורכבות של עיבוד עסקאות ERC-20.\n\nכמות הגז הממוצעת המוצאת על ידי כורים בכל עסקה היא ~ 55,500 יחידות.\n\nהעמלה בפועל עשויה להיות פחותה או שווה בהתאם לכמות הגז המשמשת לעיבוד העסקה.</string>
     <string name="miner_fee_erc20_info_title">עמלת כורה (ERC-20)</string>
     <string name="miner_fee_lowprio_desc">אזהרה: שימוש בלוח הזמנים של עמלת עדיפות נמוכה הוא ניסיוני ועשוי לגרום לעסקאות שלעולם לא יאושרו. השתמש על אחריותך.</string>
     <string name="miner_fee_lowprio_name">עדיפות נמוכה</string>
@@ -234,4 +234,5 @@
     <string name="warning_delete_unconfirmed_transaction">אזהרה: זה ימחק את העסקה רק מהאפליקציה המקומית. פונקציה זו לא יכולה לבטל עסקה ולא יכולה למנוע ממנה להתאשר. היא שימושית רק אם הרשת כבר שכחה את העסקה כי היא לא אושרה לזמן רב. במקרה זה, אתה יכול למחוק אותה כדי לגשת שוב לכספים. תצטרך לסנכרן לאחר ביצוע פעולה זו. אם הרשת עדיין מכירה את העסקה, היא תופיע שוב מיד לאחר הסנכרון.\\n\\nהאם ברצונך למחוק את העסקה מהמטמון המקומי?</string>
     <string name="what_is_address_type">מהו סוג כתובת?</string>
     <string name="what_is_address_type_description"><![CDATA[ישנם שלושה פורמטים של כתובות BTC:<p><b>P2PKH – Legacy</b>, מתחיל ב-"%1$s".</p><p><b>P2SH – תואם SegWit</b>, מתחיל ב-"%2$s". זוהי ברירת המחדל.</p><p><b>Bech32 – SegWit native</b>, מתחיל ב-"%3$s".</p><p>השתמש ב-<b>P2SH</b> או ב-<b>Bech32</b> כדי לקבל כספים אם תרצה לשלוח עסקאות SegWit בעלות נמוכה בעתיד.</p><p>Bech32 הוא התקן החדש והחסכוני ביותר, אך הוא עדיין לא אומץ באופן רחב, כך שלא כולם יכולים לשלוח BTC אליו. מכיוון ש-Bech32 עדיין לא בשימוש נרחב, ייתכן שיהיה קל יותר עבור אנליסטי blockchain לגלות את תזרים המזומנים שלך.</p>]]></string>
+    <string name="eth_send_will_revert">הנמען דוחה את העסקה הזו: היא תיכשל ועמלת הרשת תאבד. אם אתם בטוחים, הגדירו את מגבלת הגז ידנית במתקדם.</string>
 </resources>

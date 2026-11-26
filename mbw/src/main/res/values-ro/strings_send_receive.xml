@@ -113,13 +113,13 @@
     <string name="fee_is_zero">Tranzacția s-ar putea să nu se întâmple niciodată!</string>
     <string name="foreign_addresses">Agendă adrese</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium folosește implicit 90 000 unități ca Gas Limit maxim datorită complexității procesării tranzacțiilor ERC-20.\n\nCantitatea medie de gaz consumată de mineri pentru fiecare tranzacție este de ~ 55 500 unități.\n\nPoți seta un Gas Limit mai mic, dar Mycelium nu poate garanta că tranzacția va fi procesată în acești termeni.</string>
+    <string name="gas_limit_erc20_info">Mycelium folosește implicit 200 000 unități ca Gas Limit maxim datorită complexității procesării tranzacțiilor ERC-20.\n\nCantitatea medie de gaz consumată de mineri pentru fiecare tranzacție este de ~ 55 500 unități.\n\nPoți seta un Gas Limit mai mic, dar Mycelium nu poate garanta că tranzacția va fi procesată în acești termeni.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Gas limit minim pentru tranzacțiile pe rețeaua Ethereum este 21 000 unități.</string>
     <string name="gas_limit_helper">Min 21 000 unități</string>
     <string name="gas_limit_info_desc">Cantitatea maximă de gaz furnizată pentru tranzacție. Pentru transferuri ETH normale, valoarea este 21.000.\nPentru contract această valoare este mai mare și este limitată de gas limit-ul blocului.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Ai setat gas limit sub 90 000 unități. S-ar putea să nu fie suficient pentru rețeaua Ethereum pentru a-ți procesa tranzacția, în timp ce Gas-ul va fi în continuare folosit.</string>
+    <string name="gas_limit_warning">Ai setat gas limit sub 200 000 unități. S-ar putea să nu fie suficient pentru rețeaua Ethereum pentru a-ți procesa tranzacția, în timp ce Gas-ul va fi în continuare folosit.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Gas folosit</string>
     <string name="given_rates_includes_transaction_fee">Rata dată include comisionul de tranzacție</string>
@@ -166,7 +166,7 @@
     <string name="miner_fee_custom_desc">Cu comisionul personalizat nu știm cât va dura tranzacția</string>
     <string name="miner_fee_economic_desc">Avertisment: Folosirea comisionului economic poate dura foarte mult timp pentru a se confirma. Folosește pe propriul risc.</string>
     <string name="miner_fee_economic_name">Economic</string>
-    <string name="miner_fee_erc20_info">Toate tranzacțiile pe rețeaua Ethereum necesită ETH pentru a plăti comisionul minerului. Comision miner = Gas Limit * Gas Price (Gwei/Gas)\n\nPentru a-ți oferi cea mai mare estimare posibilă a comisionului minerului, Mycelium folosește 90 000 unități ca Gas Limit maxim implicit datorită complexității procesării tranzacțiilor ERC-20.\n\nCantitatea medie de gaz consumată de mineri pentru fiecare tranzacție este de ~ 55 500 unități.\n\nComisionul real poate fi mai mic sau egal, în funcție de cantitatea de gaz folosită pentru a procesa tranzacția.</string>
+    <string name="miner_fee_erc20_info">Toate tranzacțiile pe rețeaua Ethereum necesită ETH pentru a plăti comisionul minerului. Comision miner = Gas Limit * Gas Price (Gwei/Gas)\n\nPentru a-ți oferi cea mai mare estimare posibilă a comisionului minerului, Mycelium folosește 200 000 unități ca Gas Limit maxim implicit datorită complexității procesării tranzacțiilor ERC-20.\n\nCantitatea medie de gaz consumată de mineri pentru fiecare tranzacție este de ~ 55 500 unități.\n\nComisionul real poate fi mai mic sau egal, în funcție de cantitatea de gaz folosită pentru a procesa tranzacția.</string>
     <string name="miner_fee_erc20_info_title">Comision miner (ERC-20)</string>
     <string name="miner_fee_lowprio_desc">Avertisment: Folosirea programului de comision low-prio este experimentală și poate avea ca rezultat tranzacții care nu se confirmă niciodată. Folosește pe propriul risc.</string>
     <string name="miner_fee_lowprio_name">Prioritate scăzută</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">AVERTISMENT: Acest lucru va șterge tranzacția doar din aplicația locală. Această funcție nu poate anula o tranzacție și nu poate împiedica confirmarea ei. Este utilă doar dacă rețeaua a uitat deja tranzacția pentru că nu a fost confirmată mult timp. În acest caz, o puteți șterge pentru a accesa fondurile din nou. Va trebui să sincronizați după aceasta. Dacă rețeaua încă cunoaște tranzacția, aceasta va apărea din nou imediat după sincronizare.\\n\\nDoriți să ștergeți tranzacția din cache-ul local?</string>
     <string name="what_is_address_type">Ce este un tip de adresă?</string>
     <string name="what_is_address_type_description"><![CDATA[Există trei formate de adresă Bitcoin:<p><b>P2PKH – Legacy</b>, începând cu \"%1$s\".</p><p><b>P2SH – Compatibil SegWit</b>, începând cu \"%2$s\". Acesta este implicit.</p><p><b>Bech32 – SegWit nativ</b>, începând cu \"%3$s\".</p><p>Folosiți fie <b>P2SH</b>, fie <b>Bech32</b> pentru a primi fonduri dacă doriți să trimiteți tranzacții SegWit cu taxă scăzută în viitor.</p><p>Bech32 este cel mai nou și mai eficient standard din punct de vedere al costurilor, dar nu este încă adoptat pe scară largă, astfel încât nu toată lumea poate trimite bitcoin la acesta. Deoarece Bech32 nu este încă utilizat pe scară largă, ar putea fi puțin mai ușor pentru analiștii blockchain să descopere fluxul de numerar.</p>]]></string>
+    <string name="eth_send_will_revert">Destinatarul respinge această tranzacție: ar eșua, iar taxa de rețea s-ar pierde. Dacă ești sigur, setează manual limita de gaz în Avansat.</string>
 </resources>

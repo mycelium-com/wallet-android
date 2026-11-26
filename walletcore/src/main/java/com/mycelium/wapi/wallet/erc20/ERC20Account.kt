@@ -63,7 +63,7 @@ class ERC20Account(val chainId: Long,
             throw BuildTransactionException(Throwable("Not an Ethereum address"))
         }
         val ethTxData = (data as? EthTransactionData)
-        val nonce = ethTxData?.nonce ?: accountContext.nonce
+        val nonce = ethTxData?.nonce ?: nextNonce()
         val gasLimit = ethTxData?.gasLimit ?: BigInteger.valueOf(TOKEN_TRANSFER_GAS_LIMIT)
         val gasPrice = ethTxData?.suggestedGasPrice?.let {
             Value.valueOf(basedOnCoinType, it)
@@ -242,6 +242,16 @@ class ERC20Account(val chainId: Long,
 
     override fun getNonce() = accountContext.nonce
 
+    // Same address as the parent, so the parent's synced nonce and its broadcast floor
+    // (fed by ETH sends and by every token account's sends) bound this account's nonce too.
+    override fun broadcastNonceFloor(): BigInteger? {
+        val parent = ethAcc.getNonce()
+        val shared = ethAcc.broadcastNonceFloor()
+        return if (shared != null && shared > parent) shared else parent
+    }
+
+    override fun recordBroadcastNonce(next: BigInteger) = ethAcc.recordBroadcastNonce(next)
+
     override fun setNonce(nonce: BigInteger) {
         accountContext.nonce = nonce
     }
@@ -366,11 +376,14 @@ class ERC20Account(val chainId: Long,
             val mined = minedByTxid[txid] ?: return@forEach
             if (mined.getTokenTransfer(token.contractAddress, receivingAddress.addressString) != null) return@forEach
             val gasForFee = mined.gasUsed?.takeIf { it.signum() > 0 } ?: mined.gasLimit
+            // Always failed for this token: the mined tx moved none of it (reverted, or it
+            // never touched this contract). Writing mined.success here turned a pending row
+            // booked from someone else's contract call into a permanent confirmed balance.
             backing.putTransaction(mined.blockHeight.toInt(), mined.blockTime, mined.txid, "",
                     local.sender.addressString, local.receiver.addressString, local.value,
                     Value.valueOf(basedOnCoinType, mined.gasPrice * gasForFee),
                     mined.confirmations.toInt(), mined.nonce, mined.gasPrice, true, null,
-                    mined.success, mined.gasLimit, mined.gasUsed)
+                    false, mined.gasLimit, mined.gasUsed)
         }
     }
 
@@ -488,7 +501,14 @@ class ERC20Account(val chainId: Long,
     }
 
     companion object {
-        const val TOKEN_TRANSFER_GAS_LIMIT = 90_000L
+        /**
+         * Gas limit for an ERC20 transfer (no estimateGas in this app). Was 90000 until
+         * Glamsterdam: EIP-8037 prices a new storage slot at 64 * 1530 = 97920 state gas
+         * (was 20000) and EIP-8038 raises the write itself, so a USDT/USDC transfer to an
+         * address that never held the token needs about 152500-153900 gas. 200000 covers
+         * that with margin; unused gas is refunded.
+         */
+        const val TOKEN_TRANSFER_GAS_LIMIT = 200_000L
         val AVG_TOKEN_TRANSFER_GAS = (Transfer.GAS_LIMIT.toLong() + TOKEN_TRANSFER_GAS_LIMIT) / 2
         private const val MAX_PENDING_SCAN = 20
     }

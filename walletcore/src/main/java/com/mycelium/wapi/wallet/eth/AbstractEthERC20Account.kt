@@ -152,8 +152,12 @@ abstract class AbstractEthERC20Account(coinType: CryptoCurrency,
             maxPendingOutgoingNonce + BigInteger.ONE
         else
             serverNonce
-        setNonce(nonce)
-        return nonce
+        // Never step back below what this address already put in flight: Blockbook may not
+        // have indexed a just-broadcast tx yet (or another endpoint answered), and a lower
+        // nonce here would let the next send replace that payment.
+        val floored = broadcastNonceFloor()?.takeIf { it > nonce } ?: nonce
+        setNonce(floored)
+        return floored
     }
 
     /**
@@ -254,7 +258,13 @@ abstract class AbstractEthERC20Account(coinType: CryptoCurrency,
             try {
                 withContext(Dispatchers.IO) { blockchainService.getTransaction(txid) }
                 continue
-            } catch (_: IOException) { /* truly unknown; fall through */ }
+            } catch (_: TxNotFoundException) {
+                /* the node answered "not found": truly gone; fall through */
+            } catch (_: IOException) {
+                // Timeout / DNS / 5xx says nothing about the tx. Marking it DROPPED here released
+                // its reserved amount, the user re-sent, and both mined. Stay PENDING.
+                continue
+            }
 
             // Use current tip + now as the DROPPED tx's effective slot —
             // there's no replacement to inherit from, but anchoring it to
@@ -305,7 +315,29 @@ abstract class AbstractEthERC20Account(coinType: CryptoCurrency,
         if (next > getNonce()) {
             setNonce(next)
         }
+        recordBroadcastNonce(next)
     }
+
+    /**
+     * Nonce for a new tx. An ETH account and its ERC20 accounts share one on-chain address
+     * and therefore one nonce sequence, but each keeps its own stored nonce; without the
+     * shared floor an ETH send followed by a USDC send (or USDT then USDC) reused the nonce
+     * and the second tx replaced the first payment.
+     */
+    fun nextNonce(): BigInteger {
+        val own = getNonce()
+        return broadcastNonceFloor()?.takeIf { it > own } ?: own
+    }
+
+    /**
+     * The lowest nonce the next tx from this address may use, shared by the ETH account and
+     * all its tokens; null when nothing was broadcast within [DROP_GRACE_SECONDS] (after that
+     * the server's view wins, so a tx that really vanished cannot leave a permanent gap).
+     */
+    internal open fun broadcastNonceFloor(): BigInteger? = null
+
+    /** Records that the address's nonce sequence has reached [next] (broadcast nonce + 1). */
+    internal open fun recordBroadcastNonce(next: BigInteger) {}
 
     /**
      * After broadcasting a replacement, flip any local PENDING outgoing tx

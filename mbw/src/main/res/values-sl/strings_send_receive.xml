@@ -160,13 +160,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[Vaš <font color="#4583de">drobiž</font> je manjši od omejitve izhoda Bitcoin omrežja. Skupna rudarska provizija bo povečana na %s%s!]]></string>
     <string name="fee_is_zero">Transakcija se morda ne bo nikoli zgodila!</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium uporablja 90 000 enot kot privzeti maksimalni Gas Limit zaradi kompleksnosti obdelave ERC-20 transakcij.\n\nPovprečna količina gasa, ki ga rudarji porabijo za vsako transakcijo, je ~ 55 500 enot.\n\nNastavite lahko nižji Gas Limit, vendar Mycelium ne more zagotoviti, da bo transakcija obdelana pod takimi pogoji.</string>
+    <string name="gas_limit_erc20_info">Mycelium uporablja 200 000 enot kot privzeti maksimalni Gas Limit zaradi kompleksnosti obdelave ERC-20 transakcij.\n\nPovprečna količina gasa, ki ga rudarji porabijo za vsako transakcijo, je ~ 55 500 enot.\n\nNastavite lahko nižji Gas Limit, vendar Mycelium ne more zagotoviti, da bo transakcija obdelana pod takimi pogoji.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Minimalni gas limit za transakcije v omrežju Ethereum je 21 000 enot.</string>
     <string name="gas_limit_helper">Min 21 000 enot</string>
     <string name="gas_limit_info_desc">Maksimalna količina gasa za transakcijo. Za normalne ETH prenose je vrednost 21.000.\nZa pogodbe je ta vrednost višja in omejena z gas limitom bloka.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Nastavili ste gas limit pod 90 000 enot. Lahko ne bo dovolj za omrežje Ethereum, da obdela vašo transakcijo, medtem ko bo gas vseeno porabljen.</string>
+    <string name="gas_limit_warning">Nastavili ste gas limit pod 200 000 enot. Lahko ne bo dovolj za omrežje Ethereum, da obdela vašo transakcijo, medtem ko bo gas vseeno porabljen.</string>
     <string name="gas_price">Cena gasa</string>
     <string name="gas_used">Porabljen gas</string>
     <string name="given_rates_includes_transaction_fee">Dani tečaj vključuje provizijo za transakcijo</string>
@@ -206,7 +206,7 @@
     <string name="miner_fee">Rudarske provizije:</string>
     <string name="miner_fee_custom">Po meri</string>
     <string name="miner_fee_custom_desc">Pri provizijah po meri ne vemo, koliko časa bo trajala transakcija</string>
-    <string name="miner_fee_erc20_info">Vse transakcije v omrežju Ethereum zahtevajo ETH za plačilo rudarske provizije. Rudarska provizija = Gas Limit * Gas Price (Gwei/Gas)\n\nZa zagotovitev najvišje možne ocene rudarske provizije Mycelium privzeto uporablja 90 000 enot kot najvišji Gas Limit zaradi kompleksnosti obdelave ERC-20 transakcij.\n\nPovprečna količina plina, ki ga rudarji porabijo na vsako transakcijo, je ~ 55 500 enot.\n\nDejanska provizija je lahko manjša ali enaka, odvisno od količine plina, uporabljenega za obdelavo transakcije.</string>
+    <string name="miner_fee_erc20_info">Vse transakcije v omrežju Ethereum zahtevajo ETH za plačilo rudarske provizije. Rudarska provizija = Gas Limit * Gas Price (Gwei/Gas)\n\nZa zagotovitev najvišje možne ocene rudarske provizije Mycelium privzeto uporablja 200 000 enot kot najvišji Gas Limit zaradi kompleksnosti obdelave ERC-20 transakcij.\n\nPovprečna količina plina, ki ga rudarji porabijo na vsako transakcijo, je ~ 55 500 enot.\n\nDejanska provizija je lahko manjša ali enaka, odvisno od količine plina, uporabljenega za obdelavo transakcije.</string>
     <string name="miner_fee_erc20_info_title">Rudarska provizija (ERC-20)</string>
     <string name="miner_fee_lowprio_name">Nizka prioriteta</string>
     <string name="missing_tx_text">Najpogostejši primeri manjkajočih kovancev in kako jih je mogoče rešiti.</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">OPOZORILO: To bo izbrisalo transakcijo samo iz lokalne aplikacije. Ta funkcija ne more razveljaviti transakcije in ne more preprečiti, da bi bila potrjena. Uporabna je samo, če je omrežje že pozabilo transakcijo, ker ni potrdila dolgo časa. V tem primeru jo lahko izbrišete za ponoven dostop do sredstev. Po tem boste morali sinhronizirati. Če omrežje še vedno pozna transakcijo, se bo ponovno prikazala takoj po sinhronizaciji.\\n\\nAli želite izbrisati transakcijo iz lokalne predpomnilnika?</string>
     <string name="what_is_address_type">Kaj je tip naslova?</string>
     <string name="what_is_address_type_description"><![CDATA[Obstajajo trije Bitcoin formati naslovov:<p><b>P2PKH – Legacy</b>, ki se začne z \"%1$s\".</p><p><b>P2SH – SegWit kompatibilen</b>, ki se začne z \"%2$s\". To je privzeto.</p><p><b>Bech32 – SegWit native</b>, ki se začne z \"%3$s\".</p><p>Uporabite <b>P2SH</b> ali <b>Bech32</b> za prejemanje sredstev, če želite v prihodnosti pošiljati SegWit transakcije z nizko provizijo.</p><p>Bech32 je najnovejši in stroškovno najbolj učinkovit standard, vendar še ni splošno sprejet, zato vam vsi ne morejo poslati bitcoinov nanj. Ker Bech32 še ni splošno uporabljen, je za analitike verige blokov morda nekoliko lažje odkriti vaš denarni tok.</p>]]></string>
+    <string name="eth_send_will_revert">Prejemnik zavrača to transakcijo: ne bo uspela in omrežna provizija bo izgubljena. Če ste prepričani, omejitev plina nastavite ročno v razdelku Napredno.</string>
 </resources>

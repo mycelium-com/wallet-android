@@ -260,8 +260,7 @@
     <string name="vip_exchange_unexpected_alert_title">Упс, щось пішло не так</string>
     <string name="vip_exchange_expired_title">VIP SWAP недоступний</string>
     <string name="vip_exchange_status_expired_alert_message">Ваш статус VIP завершився, тому тепер діють звичайні (не VIP) тарифи.</string>
-    <string name="vip_exchange_unexpected_alert_message">Послуга VIP наразі недоступна через
-xmlКопировать кодтехнічні причини. Спробуйте ще раз пізніше або продовжте без переваг VIP.</string>
+    <string name="vip_exchange_unexpected_alert_message">Послуга VIP наразі недоступна через технічні причини. Спробуйте ще раз пізніше або продовжте без переваг VIP.</string>
     <string name="vip_unexpected_alert_title">Сервіс VIP наразі недоступний</string>
     <string name="vip_unexpected_alert_message">Будь ласка, спробуйте ще раз пізніше</string>
     <string name="vip_alert_proceed">Так, продовжити</string>

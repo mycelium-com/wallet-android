@@ -141,13 +141,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[<font color="#4583de">Kusuri</font> juaj është më i vogël se kufiri i daljes së rrjetit Bitcoin. Tarifa totale e minatorit do të rritet në %s%s!]]></string>
     <string name="fee_is_zero">Transaksioni mund të mos ndodhë kurrë!</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium përdor 90 000 njësi si Gas Limit maksimal të paracaktuar për shkak të kompleksitetit të përpunimit të transaksioneve ERC-20.\n\nSasia mesatare e gas-it të shpenzuar nga minatorët në çdo transaksion është ~ 55 500 njësi.\n\nMund të vendosni Gas Limit më të ulët por Mycelium nuk mund të garantojë që transaksioni do të përpunohet në kushte të tilla.</string>
+    <string name="gas_limit_erc20_info">Mycelium përdor 200 000 njësi si Gas Limit maksimal të paracaktuar për shkak të kompleksitetit të përpunimit të transaksioneve ERC-20.\n\nSasia mesatare e gas-it të shpenzuar nga minatorët në çdo transaksion është ~ 55 500 njësi.\n\nMund të vendosni Gas Limit më të ulët por Mycelium nuk mund të garantojë që transaksioni do të përpunohet në kushte të tilla.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Gas limit minimal për transaksionet e rrjetit Ethereum është 21 000 njësi.</string>
     <string name="gas_limit_helper">Min 21 000 njësi</string>
     <string name="gas_limit_info_desc">Sasia maksimale e gas-it e dhënë për transaksionin. Për transferimet normale ETH, vlera është 21,000.\nPër kontratat kjo vlerë është më e lartë dhe e kufizuar nga gas limit-i i bllokut.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Keni vendosur gas limit nën 90 000 njësi. Mund të mos jetë e mjaftueshme që rrjeti Ethereum të përpunojë transaksionin tuaj, ndërsa Gas-i ende do të përdoret.</string>
+    <string name="gas_limit_warning">Keni vendosur gas limit nën 200 000 njësi. Mund të mos jetë e mjaftueshme që rrjeti Ethereum të përpunojë transaksionin tuaj, ndërsa Gas-i ende do të përdoret.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Gas i Përdorur</string>
     <string name="given_rates_includes_transaction_fee">Kursi i dhënë përfshin tarifën e transaksionit</string>
@@ -191,7 +191,7 @@
     <string name="miner_fee">Tarifa e Minatorit:</string>
     <string name="miner_fee_custom">I personalizuar</string>
     <string name="miner_fee_custom_desc">Me tarifën e personalizuar nuk e dimë sa do të zgjasë transaksioni</string>
-    <string name="miner_fee_erc20_info">Të gjitha transaksionet e rrjetit Ethereum kërkojnë ETH për të paguar tarifën e minatorit. Tarifa e Minatorit = Gas Limit * Gas Price (Gwei/Gas)\n\nPër t\'ju ofruar vlerësimin më të lartë të mundshëm të tarifës së minatorit, Mycelium përdor 90 000 njësi si Gas Limit maksimal të paracaktuar për shkak të kompleksitetit të përpunimit të transaksioneve ERC-20.\n\nSasia mesatare e gas-it të shpenzuar nga minatorët në çdo transaksion është ~ 55 500 njësi.\n\nTarifa aktuale mund të jetë më e ulët ose e barabartë në varësi të sasisë së gas-it të përdorur për të përpunuar transaksionin.</string>
+    <string name="miner_fee_erc20_info">Të gjitha transaksionet e rrjetit Ethereum kërkojnë ETH për të paguar tarifën e minatorit. Tarifa e Minatorit = Gas Limit * Gas Price (Gwei/Gas)\n\nPër t\'ju ofruar vlerësimin më të lartë të mundshëm të tarifës së minatorit, Mycelium përdor 200 000 njësi si Gas Limit maksimal të paracaktuar për shkak të kompleksitetit të përpunimit të transaksioneve ERC-20.\n\nSasia mesatare e gas-it të shpenzuar nga minatorët në çdo transaksion është ~ 55 500 njësi.\n\nTarifa aktuale mund të jetë më e ulët ose e barabartë në varësi të sasisë së gas-it të përdorur për të përpunuar transaksionin.</string>
     <string name="miner_fee_erc20_info_title">Tarifa e Minatorit (ERC-20)</string>
     <string name="miner_fee_lowprio_name">Prioritet i ulët</string>
     <string name="miner_fee_normal_name">Normal</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">PARALAJMËRIM: Kjo do të fshijë transaksionin vetëm nga aplikacioni lokal. Ky funksion nuk mund të zhbëjë një transaksion dhe nuk mund të parandalojë konfirmimin e tij. Është i dobishëm vetëm nëse rrjeti e ka harruar tashmë transaksionin sepse nuk u konfirmua për një kohë të gjatë. Në atë rast, mund ta fshini atë për të aksesuar përsëri fondet. Do t\'ju duhet të sinkronizoni pas kësaj. Nëse rrjeti ende e di transaksionin, ai do të shfaqet përsëri menjëherë pas sinkronizimit.\\n\\nDoni të fshini transaksionin nga cache-i lokal?</string>
     <string name="what_is_address_type">Çfarë është një lloj adrese?</string>
     <string name="what_is_address_type_description"><![CDATA[Ka tre formate adresash Bitcoin:<p><b>P2PKH – Legacy</b>, që fillon me \"%1$s\".</p><p><b>P2SH – Kompatibël me SegWit</b>, që fillon me \"%2$s\". Ky është i paracaktuar.</p><p><b>Bech32 – SegWit native</b>, që fillon me \"%3$s\".</p><p>Përdorni ose <b>P2SH</b> ose <b>Bech32</b> për të marrë fonde nëse dëshironi të dërgoni transaksione SegWit me tarifa të ulëta në të ardhmen.</p><p>Bech32 është standardi më i ri dhe më ekonomik, por ende nuk është adoptuar gjerësisht, kështu që jo të gjithë mund të dërgojnë bitcoin në të. Meqenëse Bech32 ende nuk përdoret gjerësisht, mund të jetë pak më e lehtë për analistët e blockchain të zbulojnë rrjedhën tuaj të parave.</p>]]></string>
+    <string name="eth_send_will_revert">Marrësi e refuzon këtë transaksion: do të dështojë dhe tarifa e rrjetit do të humbasë. Nëse jeni të sigurt, vendosni manualisht kufirin e gazit te Të avancuara.</string>
 </resources>
