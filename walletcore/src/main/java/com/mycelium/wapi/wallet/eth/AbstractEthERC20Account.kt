@@ -204,8 +204,11 @@ abstract class AbstractEthERC20Account(coinType: CryptoCurrency,
         val now = System.currentTimeMillis() / 1000
         val ownerAddress = receivingAddress.addressString
 
+        // Runs inside sync, right after syncTransactions() — share that round's fetch.
         val addressTxs = fullAddressTxs ?: try {
-            withContext(Dispatchers.IO) { blockchainService.getTransactions(ownerAddress) }
+            withContext(Dispatchers.IO) {
+                blockchainService.getTransactions(ownerAddress, maxAgeMs = EthBlockchainService.SYNC_CACHE_MS)
+            }
         } catch (_: IOException) { emptyList() }
 
         var anyMarked = false

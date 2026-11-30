@@ -411,7 +411,8 @@ class ERC20Account(val chainId: Long,
             val fullSweep = !accountContext.everFullySynced
             val knownConfirmed = if (fullSweep) emptySet() else ethAcc.confirmedTxidsSnapshot()
             val allRemoteTransactions = withContext(Dispatchers.IO) {
-                blockchainService.getTransactions(receivingAddress.addressString, knownConfirmedTxids = knownConfirmed)
+                blockchainService.getTransactions(receivingAddress.addressString, knownConfirmedTxids = knownConfirmed,
+                        maxAgeMs = EthBlockchainService.SYNC_CACHE_MS)
             }
             cacheSyncTxs(allRemoteTransactions)
             val remoteTransactions = allRemoteTransactions.filter { it.getTokenTransfer(token.contractAddress, receivingAddress.addressString) != null }
@@ -440,7 +441,7 @@ class ERC20Account(val chainId: Long,
             // array from the default address endpoint (which DOES include
             // pending at the top) and fetch any unknown txid individually.
             val candidateTxids = try {
-                withContext(Dispatchers.IO) { blockchainService.getAddressTxids(receivingAddress.addressString) }
+                withContext(Dispatchers.IO) { blockchainService.getAddressTxids(receivingAddress.addressString, EthBlockchainService.SYNC_CACHE_MS) }
             } catch (_: IOException) { emptyList() }
             val locallyKnownTxids = getUnconfirmedTransactions()
                 .map { "0x" + HexUtils.toHex(it.id) }

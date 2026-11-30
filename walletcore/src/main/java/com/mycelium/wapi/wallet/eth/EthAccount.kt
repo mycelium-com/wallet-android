@@ -442,7 +442,8 @@ class EthAccount(private val chainId: Long,
             val fullSweep = !accountContext.everFullySynced
             val knownConfirmed = if (fullSweep) emptySet() else backing.getConfirmedTxids()
             val remoteTransactions = withContext(Dispatchers.IO) {
-                blockchainService.getTransactions(receivingAddress.addressString, knownConfirmedTxids = knownConfirmed)
+                blockchainService.getTransactions(receivingAddress.addressString, knownConfirmedTxids = knownConfirmed,
+                        maxAgeMs = EthBlockchainService.SYNC_CACHE_MS)
             }
             cacheSyncTxs(remoteTransactions)
             backing.putTransactions(remoteTransactions, coinType, typicalEstimatedTransactionSize.toBigInteger())
@@ -460,7 +461,7 @@ class EthAccount(private val chainId: Long,
             // pending at the top) and fetch any unknown txid via the per-tx
             // endpoint so we don't lose visibility of in-flight sends.
             val candidateTxids = try {
-                withContext(Dispatchers.IO) { blockchainService.getAddressTxids(receivingAddress.addressString) }
+                withContext(Dispatchers.IO) { blockchainService.getAddressTxids(receivingAddress.addressString, EthBlockchainService.SYNC_CACHE_MS) }
             } catch (_: IOException) { emptyList() }
             val locallyKnownTxids = getUnconfirmedTransactions()
                 .map { "0x" + HexUtils.toHex(it.id) }

@@ -10,11 +10,17 @@ import okhttp3.RequestBody
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import java.io.IOException
+import java.io.InterruptedIOException
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+import java.util.logging.Level
+import java.util.logging.Logger
+import kotlin.random.Random
 
 /**
  * @param eip1559EstimatorUrl dedicated EIP-1559 gas estimator, injected by the app
@@ -54,12 +60,58 @@ open class EthBlockchainService @JvmOverloads constructor(
         .retryOnConnectionFailure(false)
         .build()
 
+    // Blockbook limits concurrent requests per connection (measured 2026-11-30 on
+    // blockbook2:9116 over HTTP/2: 8 in flight on one connection pass, 20 in flight
+    // get ~40% 429 "rate limit exceeded", 80 in flight ~80%). The shared client above
+    // multiplexes every account's sync over that one h2 connection, so a wallet with
+    // dozens of ETH/ERC-20 accounts fired 100+ concurrent requests at startup and most
+    // accounts failed their sync. Keep the in-flight count well under the limit.
+    // OkHttp's Dispatcher.maxRequestsPerHost doesn't help: it only governs enqueue(),
+    // and everything here is a blocking execute().
+    private val requestGate = Semaphore(MAX_PARALLEL_REQUESTS, true)
+
+    /**
+     * Runs [request] holding a [requestGate] permit for the whole exchange (body read
+     * included), retrying with backoff while the server answers 429. A 429 comes from the
+     * rate limiter before the request reaches the node, so retrying is safe even for
+     * POST /sendtx. [handle] gets the final response; it is closed afterwards.
+     */
+    private fun <T> execute(client: OkHttpClient, request: Request, handle: (okhttp3.Response) -> T): T {
+        var attempt = 0
+        while (true) {
+            val delayMs: Long
+            try {
+                requestGate.acquire()
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+                throw InterruptedIOException("Interrupted waiting for a blockbook slot")
+            }
+            try {
+                val response = client.newCall(request).execute()
+                if (response.code != HTTP_TOO_MANY_REQUESTS || attempt >= MAX_RATE_LIMIT_RETRIES) {
+                    return response.use(handle)
+                }
+                delayMs = rateLimitBackoffMs(attempt, response.header("Retry-After"))
+                response.close()
+            } finally {
+                requestGate.release()
+            }
+            attempt++
+            logger.log(Level.INFO, "Blockbook 429 for ${request.url.encodedPath}, retry $attempt in $delayMs ms")
+            try {
+                Thread.sleep(delayMs)
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+                throw InterruptedIOException("Interrupted during 429 backoff")
+            }
+        }
+    }
+
     private fun client(urlString: String): String {
         val request = Request.Builder().url(urlString).build()
-
-        httpClient.newCall(request).execute().use { response ->
+        return execute(httpClient, request) { response ->
             if (!response.isSuccessful) throw IOException("Unexpected code $response")
-            return response.body?.string() ?: throw IOException("Empty body")
+            response.body?.string() ?: throw IOException("Empty body")
         }
     }
 
@@ -67,31 +119,96 @@ open class EthBlockchainService @JvmOverloads constructor(
     // the full body as a String can require 100+ MB before parsing starts).
     private fun <T> streamedRequest(urlString: String, type: Class<T>): T {
         val request = Request.Builder().url(urlString).build()
-        val response = streamingClient.newCall(request).execute()
-        if (!response.isSuccessful) {
-            // Blockbook answers an unknown txid with 400 {"error":"Transaction '0x…' not found"}.
-            // Tell that apart from transport/server failures: only the former means the
-            // node really doesn't have the tx.
-            val notFound = response.code == 400 &&
-                    (runCatching { response.peekBody(4096).string() }.getOrNull()
-                        ?.contains("not found", ignoreCase = true) == true)
-            response.close()
-            if (notFound) throw TxNotFoundException("Not found: $urlString")
-            throw IOException("Unexpected code $response")
+        return execute(streamingClient, request) { response ->
+            if (!response.isSuccessful) {
+                // Blockbook answers an unknown txid with 400 {"error":"Transaction '0x…' not found"}.
+                // Tell that apart from transport/server failures: only the former means the
+                // node really doesn't have the tx.
+                val notFound = response.code == 400 &&
+                        (runCatching { response.peekBody(4096).string() }.getOrNull()
+                            ?.contains("not found", ignoreCase = true) == true)
+                if (notFound) throw TxNotFoundException("Not found: $urlString")
+                throw IOException("Unexpected code $response")
+            }
+            val body = response.body ?: throw IOException("Empty body")
+            mapper.readValue(body.byteStream(), type)
         }
-        val body = response.body ?: throw IOException("Empty body")
-        return body.use { mapper.readValue(it.byteStream(), type) }
     }
+
+    // ---- Short-lived, process-wide dedupe of per-address reads ----------------------------
+    //
+    // An ETH account and each of its ERC-20 token accounts share one address, and every one
+    // of them fetched the full address history (blockbook's `&contract=` filter is broken, see
+    // fetchTransactions) plus the txids list on each sync — the same pages 2-4 times in one
+    // round. One service instance serves all those accounts, so the first fetch per address is
+    // kept for [SYNC_CACHE_MS] and the rest reuse it. Concurrent callers for the same address
+    // wait on a per-address lock instead of all going to the server at once.
+    // Only sync paths opt in (maxAgeMs > 0); send-time reads (nonce, stuck-queue) stay fresh,
+    // and a broadcast drops everything cached.
+
+    private class HistoryEntry(val txs: List<Tx>, val complete: Boolean, val fetchedAt: Long)
+    private class TxidsEntry(val txids: List<String>, val fetchedAt: Long)
+
+    private val historyCache = ConcurrentHashMap<String, HistoryEntry>()
+    private val txidsCache = ConcurrentHashMap<String, TxidsEntry>()
+    private val addressLocks = ConcurrentHashMap<String, Any>()
+
+    @Volatile
+    private var blockHeightCache: Pair<BigInteger, Long>? = null
+
+    private fun lockFor(key: String): Any = addressLocks.getOrPut(key) { Any() }
+
+    private fun now() = System.currentTimeMillis()
+
+    /** Drop all cached reads, e.g. after a broadcast changed what the server will report. */
+    fun invalidateCaches() {
+        historyCache.clear()
+        txidsCache.clear()
+        blockHeightCache = null
+    }
+
+    /**
+     * A cached history can answer a request when it is the full history, or when it already
+     * reaches a confirmed tx the caller stores — blockbook is newest-first, so everything
+     * older than that is known to the caller. This is the same stop rule fetchTransactions
+     * paginates by, just applied to someone else's fetch.
+     */
+    private fun HistoryEntry.covers(knownConfirmedTxids: Set<String>): Boolean =
+        complete || (knownConfirmedTxids.isNotEmpty() &&
+                txs.any { it.confirmations.signum() > 0 && it.txid in knownConfirmedTxids })
 
     @Throws(IOException::class)
     private fun fetchTransactions(
         address: String,
-        contractAddress: String? = null,
-        knownConfirmedTxids: Set<String> = emptySet(),
+        knownConfirmedTxids: Set<String>,
+        maxAgeMs: Long,
     ): List<Tx> {
+        val key = address.lowercase()
+        synchronized(lockFor(key)) {
+            if (maxAgeMs > 0) {
+                historyCache[key]
+                    ?.takeIf { now() - it.fetchedAt <= maxAgeMs && it.covers(knownConfirmedTxids) }
+                    ?.let { return it.txs }
+            }
+            val fetchedAt = now()
+            val (txs, complete) = fetchTransactionsFromServer(address, knownConfirmedTxids)
+            // Never replace a complete history with a partial one from the same moment.
+            val previous = historyCache[key]
+            if (complete || previous == null || !previous.complete || fetchedAt - previous.fetchedAt > SYNC_CACHE_MS) {
+                historyCache[key] = HistoryEntry(txs, complete, fetchedAt)
+            }
+            return txs
+        }
+    }
+
+    /** @return the transactions fetched and whether that was the whole history. */
+    @Throws(IOException::class)
+    private fun fetchTransactionsFromServer(
+        address: String,
+        knownConfirmedTxids: Set<String>,
+    ): Pair<List<Tx>, Boolean> {
         // Blockbook has a bug with `&contract=...` filtering — server returns 0 txs/balance.
         // Fetch all address txs and rely on client-side filtering in getTransactions().
-        // val contractAddressSegment = if (contractAddress != null) "&contract=$contractAddress" else ""
         // Small page size keeps each response bounded — on busy addresses a
         // page=200 response can be megabytes of JSON, and parsing it on the
         // single-threaded JSON path dominates the incremental-sync wall clock.
@@ -99,7 +216,7 @@ open class EthBlockchainService @JvmOverloads constructor(
         // at which new txs land between syncs, so incremental sweeps still
         // stop after the first page in the common case.
         val pageSize = 50
-        var urlString = "${endpoints.random()}/api/v2/address/$address?details=txs&pageSize=$pageSize" //+ contractAddressSegment
+        var urlString = "${endpoints.random()}/api/v2/address/$address?details=txs&pageSize=$pageSize"
 
         val result: MutableList<Tx> = mutableListOf()
 
@@ -111,20 +228,20 @@ open class EthBlockchainService @JvmOverloads constructor(
         // txs (confirmations == 0) don't trigger the stop: they can move
         // between pages and must always be (re-)observed at the top.
         // Callers pass an empty set to force a full sweep (initial sync).
-        if (knownConfirmedTxids.isNotEmpty()
+        if (initialResponse.totalPages > 1 && knownConfirmedTxids.isNotEmpty()
             && initialResponse.transactions.any { it.confirmations.signum() > 0 && it.txid in knownConfirmedTxids }) {
-            return result
+            return result to false
         }
         for (i in 2..initialResponse.totalPages) {
-            urlString = "${endpoints.random()}/api/v2/address/$address?details=txs&pageSize=$pageSize&page=$i" //+ contractAddressSegment
+            urlString = "${endpoints.random()}/api/v2/address/$address?details=txs&pageSize=$pageSize&page=$i"
             val response = streamedRequest(urlString, Response::class.java)
             result.addAll(response.transactions)
-            if (knownConfirmedTxids.isNotEmpty()
+            if (i < initialResponse.totalPages && knownConfirmedTxids.isNotEmpty()
                 && response.transactions.any { it.confirmations.signum() > 0 && it.txid in knownConfirmedTxids }) {
-                break
+                return result to false
             }
         }
-        return result
+        return result to true
     }
 
     // open: unit tests fake the node to drop a response after sending
@@ -133,19 +250,34 @@ open class EthBlockchainService @JvmOverloads constructor(
                 .url("${endpoints.random()}/api/v2/sendtx/")
                 .post(RequestBody.create(null, hex))
                 .build()
-        val result = sendClient.newCall(request).execute().use { response ->
-            mapper.readValue(response.body!!.string(), SendTxResponse::class.java)
+        try {
+            val result = execute(sendClient, request) { response ->
+                mapper.readValue(response.body!!.string(), SendTxResponse::class.java)
+            }
+            return SendResult(result.result != null, result.error)
+        } finally {
+            // Whatever the outcome, the address views may change now — don't let a sync
+            // within the next few seconds serve a pre-broadcast history or txids list.
+            invalidateCaches()
         }
-        return SendResult(result.result != null, result.error)
     }
 
+    /**
+     * Every ETH and ERC-20 account asks for the height at the start of its sync; within one
+     * round they all get the same answer, so serve it from a [BLOCK_HEIGHT_CACHE_MS] cache.
+     */
     fun getBlockHeight(): BigInteger {
-        // /api/v2 (not /api/) — returns the same {"blockbook":{"bestHeight":...}}
-        // payload, but the bare /api/ path is blocked by Cloudflare on the
-        // public Trezor blockbook instances.
-        val urlString = "${endpoints.random()}/api/v2"
-
-        return mapper.readValue(client(urlString), ApiResponse::class.java).blockbook!!.bestHeight
+        blockHeightCache?.let { (height, at) -> if (now() - at <= BLOCK_HEIGHT_CACHE_MS) return height }
+        synchronized(lockFor(BLOCK_HEIGHT_LOCK_KEY)) {
+            blockHeightCache?.let { (height, at) -> if (now() - at <= BLOCK_HEIGHT_CACHE_MS) return height }
+            // /api/v2 (not /api/) — returns the same {"blockbook":{"bestHeight":...}}
+            // payload, but the bare /api/ path is blocked by Cloudflare on the
+            // public Trezor blockbook instances.
+            val urlString = "${endpoints.random()}/api/v2"
+            val height = mapper.readValue(client(urlString), ApiResponse::class.java).blockbook!!.bestHeight
+            blockHeightCache = height to now()
+            return height
+        }
     }
 
     fun getNonce(address: String): BigInteger {
@@ -228,16 +360,23 @@ open class EthBlockchainService @JvmOverloads constructor(
         return streamedRequest(urlString, Tx::class.java)
     }
 
+    /**
+     * @param maxAgeMs accept a history fetched for this address by another account up to this
+     *        long ago (see the cache notes above). 0 = always ask the server; sync paths pass
+     *        [SYNC_CACHE_MS].
+     */
+    @JvmOverloads
     fun getTransactions(
         address: String,
         contractAddress: String? = null,
         knownConfirmedTxids: Set<String> = emptySet(),
+        maxAgeMs: Long = 0,
     ): List<Tx> {
+        val txs = fetchTransactions(address, knownConfirmedTxids, maxAgeMs)
         return if (contractAddress != null) {
-            fetchTransactions(address, contractAddress, knownConfirmedTxids)
-                .filter { tx -> tx.getTokenTransfer(contractAddress, address) != null }
+            txs.filter { tx -> tx.getTokenTransfer(contractAddress, address) != null }
         } else {
-            fetchTransactions(address, contractAddress, knownConfirmedTxids)
+            txs
         }
     }
 
@@ -245,10 +384,20 @@ open class EthBlockchainService @JvmOverloads constructor(
     // pending txs. The default (no `details`) endpoint returns a `txids` array
     // that does include recent pending ones at the top. Use this to discover
     // hashes we then fetch individually via getTransaction().
+    @JvmOverloads
     @Throws(IOException::class)
-    fun getAddressTxids(address: String): List<String> {
-        val url = "${endpoints.random()}/api/v2/address/$address?details=txids&pageSize=50"
-        return streamedRequest(url, AddressTxidsResponse::class.java).txids
+    fun getAddressTxids(address: String, maxAgeMs: Long = 0): List<String> {
+        val key = address.lowercase()
+        synchronized(lockFor("txids:$key")) {
+            if (maxAgeMs > 0) {
+                txidsCache[key]?.takeIf { now() - it.fetchedAt <= maxAgeMs }?.let { return it.txids }
+            }
+            val fetchedAt = now()
+            val url = "${endpoints.random()}/api/v2/address/$address?details=txids&pageSize=50"
+            val txids = streamedRequest(url, AddressTxidsResponse::class.java).txids
+            txidsCache[key] = TxidsEntry(txids, fetchedAt)
+            return txids
+        }
     }
 
     fun feeEstimation(block: Int): FeeResult {
@@ -298,8 +447,31 @@ open class EthBlockchainService @JvmOverloads constructor(
 
     override fun serverListChanged(newEndpoints: Array<HttpEndpoint>) {
         endpoints = newEndpoints.toList()
+        invalidateCaches()
     }
     class SendResult(val success: Boolean, val message: String?)
+
+    companion object {
+        private val logger: Logger = Logger.getLogger(EthBlockchainService::class.java.simpleName)
+
+        /** Requests in flight to blockbook at once; the server starts 429-ing at ~10-12 per connection. */
+        const val MAX_PARALLEL_REQUESTS = 6
+        const val MAX_RATE_LIMIT_RETRIES = 3
+        private const val HTTP_TOO_MANY_REQUESTS = 429
+        private const val MAX_BACKOFF_MS = 5_000L
+
+        /** How long a per-address history / txids read is shared between the accounts of one sync round. */
+        const val SYNC_CACHE_MS = 15_000L
+        private const val BLOCK_HEIGHT_CACHE_MS = 5_000L
+        private const val BLOCK_HEIGHT_LOCK_KEY = "blockHeight"
+
+        /** 500 ms, 1 s, 2 s (+ jitter), or the server's Retry-After when it sends one; capped. */
+        internal fun rateLimitBackoffMs(attempt: Int, retryAfter: String?): Long {
+            val fromServer = retryAfter?.trim()?.toLongOrNull()?.takeIf { it >= 0 }?.times(1000)
+            val base = fromServer ?: (500L shl attempt.coerceAtMost(4))
+            return (base + Random.nextLong(0, 250)).coerceAtMost(MAX_BACKOFF_MS)
+        }
+    }
 }
 
 data class BalanceResponse(val confirmed: BigInteger, val unconfirmed: BigInteger)
