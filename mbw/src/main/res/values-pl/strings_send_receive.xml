@@ -117,13 +117,13 @@
     <string name="fee_is_zero">Transakcja może nigdy nie nastąpić!</string>
     <string name="foreign_addresses">Książka adresowa</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium używa 90 000 jednostek jako domyślnego maksymalnego Gas Limit ze względu na złożoność przetwarzania transakcji ERC-20.\n\nŚrednia ilość gazu zużywana przez górników na każdej transakcji to ~ 55 500 jednostek.\n\nMożesz ustawić niższy Gas Limit, ale Mycelium nie może zagwarantować, że transakcja zostanie przetworzona w takich warunkach.</string>
+    <string name="gas_limit_erc20_info">Mycelium używa 200 000 jednostek jako domyślnego maksymalnego Gas Limit ze względu na złożoność przetwarzania transakcji ERC-20.\n\nŚrednia ilość gazu zużywana przez górników na każdej transakcji to ~ 55 500 jednostek.\n\nMożesz ustawić niższy Gas Limit, ale Mycelium nie może zagwarantować, że transakcja zostanie przetworzona w takich warunkach.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Minimalny limit gazu dla transakcji w sieci Ethereum to 21 000 jednostek.</string>
     <string name="gas_limit_helper">Min 21 000 jednostek</string>
     <string name="gas_limit_info_desc">Maksymalna ilość gazu przewidziana na transakcję. W przypadku zwykłych transferów ETH wartość wynosi 21 000.\nDla kontraktów wartość ta jest wyższa i ograniczona limitem gazu bloku.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Ustawiłeś limit gazu poniżej 90 000 jednostek. Może to być niewystarczające dla sieci Ethereum, aby przetworzyć Twoją transakcję, podczas gdy gaz nadal zostanie zużyty.</string>
+    <string name="gas_limit_warning">Ustawiłeś limit gazu poniżej 200 000 jednostek. Może to być niewystarczające dla sieci Ethereum, aby przetworzyć Twoją transakcję, podczas gdy gaz nadal zostanie zużyty.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Gas Used</string>
     <string name="given_rates_includes_transaction_fee">Podany kurs zawiera opłatę transakcyjną</string>
@@ -170,7 +170,7 @@
     <string name="miner_fee_custom_desc">Z niestandardową opłatą nie wiemy, jak długo potrwa transakcja</string>
     <string name="miner_fee_economic_desc">Ostrzeżenie: Użycie ekonomicznej opłaty górnika może zająć bardzo długo, aby uzyskać potwierdzenie. Używaj na własne ryzyko.</string>
     <string name="miner_fee_economic_name">Ekonomiczna</string>
-    <string name="miner_fee_erc20_info">Wszystkie transakcje sieci Ethereum wymagają ETH do zapłacenia opłaty górnika. Opłata górnika = Gas Limit * Gas Price (Gwei/Gas)\n\nAby zapewnić Ci najwyższą możliwą estymację opłaty górnika, Mycelium używa 90 000 jednostek jako domyślnego maksymalnego Gas Limit ze względu na złożoność przetwarzania transakcji ERC-20.\n\nŚrednia ilość gazu zużywana przez górników na każdej transakcji to ~ 55 500 jednostek.\n\nRzeczywista opłata może być mniejsza lub równa w zależności od ilości gazu użytego do przetworzenia transakcji.</string>
+    <string name="miner_fee_erc20_info">Wszystkie transakcje sieci Ethereum wymagają ETH do zapłacenia opłaty górnika. Opłata górnika = Gas Limit * Gas Price (Gwei/Gas)\n\nAby zapewnić Ci najwyższą możliwą estymację opłaty górnika, Mycelium używa 200 000 jednostek jako domyślnego maksymalnego Gas Limit ze względu na złożoność przetwarzania transakcji ERC-20.\n\nŚrednia ilość gazu zużywana przez górników na każdej transakcji to ~ 55 500 jednostek.\n\nRzeczywista opłata może być mniejsza lub równa w zależności od ilości gazu użytego do przetworzenia transakcji.</string>
     <string name="miner_fee_erc20_info_title">Opłata górnika (ERC-20)</string>
     <string name="miner_fee_lowprio_desc">Ostrzeżenie: Użycie harmonogramu opłat low-prio jest eksperymentalne i może skutkować transakcjami, które nigdy nie zostaną potwierdzone. Używaj na własne ryzyko.</string>
     <string name="miner_fee_lowprio_name">Niski priorytet</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">OSTRZEŻENIE: Spowoduje to tylko usunięcie transakcji z lokalnej aplikacji. Ta funkcja nie może cofnąć transakcji ani zapobiec jej potwierdzeniu. Jest przydatna tylko wtedy, gdy sieć już zapomniała o transakcji, ponieważ przez długi czas nie została potwierdzona. W takim przypadku możesz ją usunąć, aby ponownie uzyskać dostęp do środków. Po wykonaniu tej operacji konieczna będzie synchronizacja. Jeśli sieć nadal zna transakcję, pojawi się ona ponownie zaraz po synchronizacji.\\n\\nCzy chcesz usunąć transakcję z pamięci podręcznej lokalnej?</string>
     <string name="what_is_address_type">Czym jest typ adresu?</string>
     <string name="what_is_address_type_description"><![CDATA[Istnieją trzy formaty adresów Bitcoin:<p><b>P2PKH – Legacy</b>, zaczynający się od \"%1$s\".</p><p><b>P2SH – kompatybilny z SegWit</b>, zaczynający się od \"%2$s\". To jest domyślny format.</p><p><b>Bech32 – natywny SegWit</b>, zaczynający się od \"%3$s\".</p><p>Użyj <b>P2SH</b> lub <b>Bech32</b> do odbierania środków, jeśli chcesz w przyszłości wysyłać transakcje SegWit z niskimi prowizjami.</p><p>Bech32 to najnowszy i najbardziej opłacalny standard, ale nie jest jeszcze powszechnie przyjęty, więc nie wszyscy mogą wysyłać na niego bitcoiny. Ponieważ Bech32 nie jest jeszcze powszechnie używany, analitykom blockchain może być nieco łatwiej odkryć Twój przepływ środków.</p>]]></string>
+    <string name="eth_send_will_revert">Odbiorca odrzuca tę transakcję: zakończy się niepowodzeniem, a opłata sieciowa przepadnie. Jeśli masz pewność, ustaw limit gazu ręcznie w sekcji Zaawansowane.</string>
 </resources>

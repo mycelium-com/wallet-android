@@ -118,13 +118,13 @@
     <string name="fee_is_zero">Giao dịch có thể không bao giờ xảy ra!</string>
     <string name="foreign_addresses">Sổ địa chỉ</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium sử dụng 90 000 đơn vị làm Gas Limit tối đa mặc định do tính phức tạp của việc xử lý các giao dịch ERC-20.\n\nLượng gas trung bình mà các thợ đào tiêu thụ trên mỗi giao dịch là ~ 55 500 đơn vị.\n\nBạn có thể đặt Gas Limit thấp hơn nhưng Mycelium không thể đảm bảo rằng giao dịch sẽ được xử lý trong các điều kiện đó.</string>
+    <string name="gas_limit_erc20_info">Mycelium sử dụng 200 000 đơn vị làm Gas Limit tối đa mặc định do tính phức tạp của việc xử lý các giao dịch ERC-20.\n\nLượng gas trung bình mà các thợ đào tiêu thụ trên mỗi giao dịch là ~ 55 500 đơn vị.\n\nBạn có thể đặt Gas Limit thấp hơn nhưng Mycelium không thể đảm bảo rằng giao dịch sẽ được xử lý trong các điều kiện đó.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Gas limit tối thiểu cho các giao dịch trên mạng Ethereum là 21 000 đơn vị.</string>
     <string name="gas_limit_helper">Tối thiểu 21 000 đơn vị</string>
     <string name="gas_limit_info_desc">Lượng gas tối đa được cung cấp cho giao dịch. Đối với các chuyển khoản ETH thông thường, giá trị là 21,000.\nĐối với hợp đồng, giá trị này cao hơn và bị giới hạn bởi gas limit của khối.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Bạn đã đặt gas limit dưới 90 000 đơn vị. Có thể không đủ để mạng Ethereum xử lý giao dịch của bạn, trong khi Gas vẫn sẽ được sử dụng.</string>
+    <string name="gas_limit_warning">Bạn đã đặt gas limit dưới 200 000 đơn vị. Có thể không đủ để mạng Ethereum xử lý giao dịch của bạn, trong khi Gas vẫn sẽ được sử dụng.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Gas đã sử dụng</string>
     <string name="given_rates_includes_transaction_fee">Tỷ giá đã bao gồm phí giao dịch</string>
@@ -171,7 +171,7 @@
     <string name="miner_fee_custom_desc">Với phí tùy chỉnh, chúng tôi không biết giao dịch sẽ mất bao lâu</string>
     <string name="miner_fee_economic_desc">Cảnh báo: Sử dụng phí thợ đào tiết kiệm có thể mất rất nhiều thời gian để xác nhận. Sử dụng có rủi ro của riêng bạn.</string>
     <string name="miner_fee_economic_name">Tiết kiệm</string>
-    <string name="miner_fee_erc20_info">Tất cả các giao dịch trên mạng Ethereum yêu cầu ETH để trả phí thợ đào. Phí thợ đào = Gas Limit * Gas Price (Gwei/Gas)\n\nĐể cung cấp cho bạn ước tính phí thợ đào cao nhất có thể, Mycelium sử dụng 90 000 đơn vị làm Gas Limit tối đa mặc định do tính phức tạp của việc xử lý các giao dịch ERC-20.\n\nLượng gas trung bình mà các thợ đào tiêu thụ trên mỗi giao dịch là ~ 55 500 đơn vị.\n\nPhí thực tế có thể nhỏ hơn hoặc bằng tùy thuộc vào lượng gas được sử dụng để xử lý giao dịch.</string>
+    <string name="miner_fee_erc20_info">Tất cả các giao dịch trên mạng Ethereum yêu cầu ETH để trả phí thợ đào. Phí thợ đào = Gas Limit * Gas Price (Gwei/Gas)\n\nĐể cung cấp cho bạn ước tính phí thợ đào cao nhất có thể, Mycelium sử dụng 200 000 đơn vị làm Gas Limit tối đa mặc định do tính phức tạp của việc xử lý các giao dịch ERC-20.\n\nLượng gas trung bình mà các thợ đào tiêu thụ trên mỗi giao dịch là ~ 55 500 đơn vị.\n\nPhí thực tế có thể nhỏ hơn hoặc bằng tùy thuộc vào lượng gas được sử dụng để xử lý giao dịch.</string>
     <string name="miner_fee_erc20_info_title">Phí thợ đào (ERC-20)</string>
     <string name="miner_fee_lowprio_desc">Cảnh báo: Sử dụng lịch trình phí ưu tiên thấp là thử nghiệm và có thể dẫn đến các giao dịch không bao giờ được xác nhận. Sử dụng có rủi ro của riêng bạn.</string>
     <string name="miner_fee_lowprio_name">Ưu tiên thấp</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">CẢNH BÁO: Điều này sẽ chỉ xóa giao dịch khỏi ứng dụng cục bộ. Chức năng này không thể hoàn tác giao dịch và không thể ngăn nó được xác nhận. Nó chỉ hữu ích nếu mạng đã quên giao dịch vì nó không được xác nhận trong một thời gian dài. Trong trường hợp đó, bạn có thể xóa nó để truy cập lại tiền. Bạn sẽ cần đồng bộ sau khi thực hiện việc này. Nếu mạng vẫn biết giao dịch, nó sẽ xuất hiện lại ngay sau khi đồng bộ.\\n\\nBạn có muốn xóa giao dịch khỏi bộ nhớ đệm cục bộ không?</string>
     <string name="what_is_address_type">Loại địa chỉ là gì?</string>
     <string name="what_is_address_type_description"><![CDATA[Có ba định dạng địa chỉ Bitcoin:<p><b>P2PKH – Legacy</b>, bắt đầu bằng \"%1$s\".</p><p><b>P2SH – tương thích SegWit</b>, bắt đầu bằng \"%2$s\". Đây là mặc định.</p><p><b>Bech32 – SegWit native</b>, bắt đầu bằng \"%3$s\".</p><p>Sử dụng <b>P2SH</b> hoặc <b>Bech32</b> để nhận tiền nếu bạn muốn gửi các giao dịch SegWit phí thấp trong tương lai.</p><p>Bech32 là chuẩn mới nhất và tiết kiệm chi phí nhất, nhưng nó chưa được áp dụng rộng rãi, vì vậy không phải ai cũng có thể gửi bitcoin đến nó. Vì Bech32 chưa được sử dụng rộng rãi, các nhà phân tích blockchain có thể dễ dàng phát hiện luồng tiền của bạn hơn một chút.</p>]]></string>
+    <string name="eth_send_will_revert">Người nhận từ chối giao dịch này: giao dịch sẽ thất bại và phí mạng sẽ bị mất. Nếu bạn chắc chắn, hãy đặt giới hạn gas thủ công trong phần Nâng cao.</string>
 </resources>

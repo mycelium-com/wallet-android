@@ -7,10 +7,14 @@ import com.mycelium.net.HttpEndpoint
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
 import java.io.IOException
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * @param eip1559EstimatorUrl dedicated EIP-1559 gas estimator, injected by the app
@@ -65,7 +69,14 @@ open class EthBlockchainService @JvmOverloads constructor(
         val request = Request.Builder().url(urlString).build()
         val response = streamingClient.newCall(request).execute()
         if (!response.isSuccessful) {
+            // Blockbook answers an unknown txid with 400 {"error":"Transaction '0x…' not found"}.
+            // Tell that apart from transport/server failures: only the former means the
+            // node really doesn't have the tx.
+            val notFound = response.code == 400 &&
+                    (runCatching { response.peekBody(4096).string() }.getOrNull()
+                        ?.contains("not found", ignoreCase = true) == true)
             response.close()
+            if (notFound) throw TxNotFoundException("Not found: $urlString")
             throw IOException("Unexpected code $response")
         }
         val body = response.body ?: throw IOException("Empty body")
@@ -153,6 +164,62 @@ open class EthBlockchainService @JvmOverloads constructor(
         val urlString = "${endpoints.random()}/api/v2/address/$address?details=basic"
         val result = streamedRequest(urlString, AccountBasicInfoResponse::class.java)
         return BalanceResponse(result.balance, result.unconfirmedBalance)
+    }
+
+    /**
+     * `eth_estimateGas` through Blockbook: its REST estimatefee ignores tx parameters, but the
+     * WebSocket `estimateFee` with a `specific` tx runs the node's estimateGas and returns it as
+     * `feeLimit` (same server as everything else — no third-party RPC, no address leak).
+     * Verified 2026-11-26 on the mainnet Blockbook: EOA 21000, EIP-7702 delegated EOA 21220,
+     * WETH 45110, a reverting contract `{"error":{"message":"execution reverted"}}`.
+     *
+     * Blocking; must not run on the main thread.
+     * @throws IOException transport errors and node errors other than a revert
+     */
+    @Throws(IOException::class)
+    open fun estimateGas(from: String, to: String, value: BigInteger, data: String?): GasEstimateResult {
+        val wsUrl = endpoints.random().toString().trimEnd('/') + "/websocket"
+        val specific = linkedMapOf("from" to from, "to" to to, "value" to "0x" + value.toString(16))
+        data?.takeIf { it.isNotBlank() }?.let { specific["data"] = if (it.startsWith("0x")) it else "0x$it" }
+        val payload = mapper.writeValueAsString(mapOf("id" to "1", "method" to "estimateFee",
+                "params" to mapOf("blocks" to listOf(2), "specific" to specific)))
+        val answer = AtomicReference<String?>()
+        val failure = AtomicReference<Throwable?>()
+        val done = CountDownLatch(1)
+        val socket = httpClient.newWebSocket(Request.Builder().url(wsUrl).build(), object : WebSocketListener() {
+            override fun onOpen(webSocket: WebSocket, response: okhttp3.Response) {
+                webSocket.send(payload)
+            }
+
+            override fun onMessage(webSocket: WebSocket, text: String) {
+                answer.set(text)
+                done.countDown()
+                webSocket.close(1000, null)
+            }
+
+            override fun onFailure(webSocket: WebSocket, t: Throwable, response: okhttp3.Response?) {
+                failure.set(t)
+                done.countDown()
+            }
+        })
+        if (!done.await(ESTIMATE_GAS_TIMEOUT_SEC, TimeUnit.SECONDS)) {
+            socket.cancel()
+            throw IOException("estimateFee timed out")
+        }
+        answer.get()?.let { text ->
+            val data = mapper.readTree(text).path("data")
+            val error = data.path("error")
+            if (!error.isMissingNode) {
+                val message = error.path("message").asText("")
+                if (message.contains("revert", ignoreCase = true)) return GasEstimateResult.Reverted(message)
+                throw IOException("estimateFee: $message")
+            }
+            val limit = data.path(0).path("feeLimit").asText("").toBigIntegerOrNull()
+                    ?: throw IOException("estimateFee: no feeLimit")
+            return GasEstimateResult.Ok(limit)
+        }
+        val t = failure.get()
+        throw t as? IOException ?: IOException(t)
     }
 
     open fun getTransaction(hash: String): Tx {
@@ -266,6 +333,18 @@ private class AddressTxidsResponse {
     val txids: List<String> = emptyList()
 }
 
+sealed class GasEstimateResult {
+    data class Ok(val gas: BigInteger) : GasEstimateResult()
+
+    /** The node simulated the tx and it reverts: sending it would only burn the fee. */
+    data class Reverted(val message: String) : GasEstimateResult()
+}
+
+private const val ESTIMATE_GAS_TIMEOUT_SEC = 15L
+
+/** The server answered that it does not know the requested transaction (not a transport error). */
+class TxNotFoundException(message: String) : IOException(message)
+
 class Tx {
     val txid: String = ""
 
@@ -356,11 +435,13 @@ class Tx {
     // Selector 0xa9059cbb = transfer(address,uint256)
     fun getPendingTokenTransfer(contractAddress: String, ownerAddress: String): TokenTransfer? {
         if (tokenTransfers.isNotEmpty()) return getTokenTransfer(contractAddress, ownerAddress)
-        // Note: we intentionally don't check `to == contractAddress` here.
-        // Blockbook synthesizes vout[0] as the token RECIPIENT for ERC20
-        // transfers, not the contract, so that check would always fail for
-        // pending ERC20 sends. The caller is responsible for scoping to
-        // relevant contracts.
+        // The tx must call THIS token's contract. Without the check any
+        // `transfer(victim, x)` on any contract — e.g. a scam token — was booked
+        // as a pending USDT/USDC/... transfer and later settled as a confirmed
+        // phantom balance. Verified 2026-11-26 on the mainnet Blockbook: for
+        // pending ERC20 txs vout[0] is the contract (and tokenTransfers is
+        // usually already filled, so this fallback is rarely reached).
+        if (!to.equals(contractAddress, ignoreCase = true)) return null
         val data = ethereumSpecific?.data ?: return null
         val hex = data.removePrefix("0x")
         if (hex.length < 136) return null

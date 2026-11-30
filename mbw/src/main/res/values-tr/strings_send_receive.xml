@@ -82,13 +82,13 @@
     <string name="fee_is_zero">İşlem hiçbir zaman gerçekleşmeyebilir!</string>
     <string name="foreign_addresses">Adres Defteri</string>
     <string name="gas_limit">Gas Limiti</string>
-    <string name="gas_limit_erc20_info">Mycelium, ERC-20 işlemlerinin işlenmesinin karmaşıklığı nedeniyle varsayılan maksimum Gas Limiti olarak 90 000 birim kullanır.\n\nMadenciler tarafından her işlemde harcanan ortalama gas miktarı yaklaşık 55 500 birimdir.\n\nDaha düşük Gas Limiti ayarlayabilirsiniz, ancak Mycelium bu koşullarda işlemin işleneceğini garanti edemez.</string>
+    <string name="gas_limit_erc20_info">Mycelium, ERC-20 işlemlerinin işlenmesinin karmaşıklığı nedeniyle varsayılan maksimum Gas Limiti olarak 200 000 birim kullanır.\n\nMadenciler tarafından her işlemde harcanan ortalama gas miktarı yaklaşık 55 500 birimdir.\n\nDaha düşük Gas Limiti ayarlayabilirsiniz, ancak Mycelium bu koşullarda işlemin işleneceğini garanti edemez.</string>
     <string name="gas_limit_erc20_info_title">Gas Limiti (ERC-20)</string>
     <string name="gas_limit_error">Ethereum ağı işlemleri için minimum gas limiti 21 000 birimdir.</string>
     <string name="gas_limit_helper">Min 21 000 birim</string>
     <string name="gas_limit_info_desc">İşlem için sağlanan maksimum gas miktarı. Normal ETH transferleri için bu değer 21.000\'dir.\nKontratlar için bu değer daha yüksektir ve blok gas limitiyle sınırlıdır.</string>
     <string name="gas_limit_info_title">Gas Limiti</string>
-    <string name="gas_limit_warning">Gas limitini 90 000 birimin altına ayarladınız. Ethereum ağının işleminizi işlemesi için yeterli olmayabilir, Gas yine de kullanılacaktır.</string>
+    <string name="gas_limit_warning">Gas limitini 200 000 birimin altına ayarladınız. Ethereum ağının işleminizi işlemesi için yeterli olmayabilir, Gas yine de kullanılacaktır.</string>
     <string name="gas_price">Gas Fiyatı</string>
     <string name="gas_used">Kullanılan Gas</string>
     <string name="given_rates_includes_transaction_fee">Verilen oran işlem ücretini içerir</string>
@@ -140,7 +140,7 @@
     <string name="miner_fee_custom_desc">Özel ücret ile işlemin ne kadar süreceğini bilemiyoruz</string>
     <string name="miner_fee_economic_desc">Uyarı: Ekonomik madenci ücretini kullanmak onaylanması çok uzun sürebilir. Riski size aittir.</string>
     <string name="miner_fee_economic_name">Ekonomik</string>
-    <string name="miner_fee_erc20_info">Tüm Ethereum ağı işlemleri madenci ücretini ödemek için ETH gerektirir. Madenci Ücreti = Gas Limiti * Gas Fiyatı (Gwei/Gas)\n\nSize mümkün olan en yüksek madenci ücreti tahminini sağlamak için Mycelium, ERC-20 işlemlerinin işlenmesinin karmaşıklığı nedeniyle varsayılan maksimum Gas Limiti olarak 90 000 birim kullanır.\n\nMadenciler tarafından her işlemde harcanan ortalama gas miktarı yaklaşık 55 500 birimdir.\n\nGerçek ücret, işlemi işlemek için kullanılan gas miktarına bağlı olarak daha az veya eşit olabilir.</string>
+    <string name="miner_fee_erc20_info">Tüm Ethereum ağı işlemleri madenci ücretini ödemek için ETH gerektirir. Madenci Ücreti = Gas Limiti * Gas Fiyatı (Gwei/Gas)\n\nSize mümkün olan en yüksek madenci ücreti tahminini sağlamak için Mycelium, ERC-20 işlemlerinin işlenmesinin karmaşıklığı nedeniyle varsayılan maksimum Gas Limiti olarak 200 000 birim kullanır.\n\nMadenciler tarafından her işlemde harcanan ortalama gas miktarı yaklaşık 55 500 birimdir.\n\nGerçek ücret, işlemi işlemek için kullanılan gas miktarına bağlı olarak daha az veya eşit olabilir.</string>
     <string name="miner_fee_erc20_info_title">Madenci Ücreti (ERC-20)</string>
     <string name="miner_fee_label">Madenci ücretleri</string>
     <string name="miner_fee_lowprio_desc">Uyarı: Düşük öncelikli ücret programını kullanmak deneyseldir ve hiç onaylanmayan işlemlere yol açabilir. Riski size aittir.</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">UYARI: Bu yalnızca işlemi yerel uygulamadan silecektir. Bu işlev bir işlemi geri alamaz ve onaylanmasını engelleyemez. Yalnızca uzun süre onaylanmadığı için ağ işlemi unuttuğunda yararlıdır. Bu durumda fonlara tekrar erişmek için silebilirsiniz. Bunu yaptıktan sonra senkronize etmeniz gerekir. Ağ hâlâ işlemi biliyorsa, senkronizasyondan hemen sonra tekrar görünecektir.\\n\\nİşlemi yerel önbellekten silmek istiyor musunuz?</string>
     <string name="what_is_address_type">Adres türü nedir?</string>
     <string name="what_is_address_type_description"><![CDATA[Üç Bitcoin adres formatı vardır:<p><b>P2PKH – Legacy</b>, "%1$s" ile başlar.</p><p><b>P2SH – SegWit uyumlu</b>, "%2$s" ile başlar. Bu varsayılandır.</p><p><b>Bech32 – SegWit yerel</b>, "%3$s" ile başlar.</p><p>Gelecekte düşük ücretli SegWit işlemleri göndermek istiyorsanız, fon almak için <b>P2SH</b> veya <b>Bech32</b> kullanın.</p><p>Bech32 en yeni ve en uygun maliyetli standarttır, ancak henüz yaygın olarak benimsenmemiştir, bu yüzden herkes ona bitcoin gönderemez. Bech32 henüz yaygın olarak kullanılmadığından, blockchain analistlerinin nakit akışınızı keşfetmesi biraz daha kolay olabilir.</p>]]></string>
+    <string name="eth_send_will_revert">Alıcı bu işlemi reddediyor: işlem başarısız olur ve ağ ücreti kaybedilir. Eminseniz, gaz limitini Gelişmiş bölümünden elle ayarlayın.</string>
 </resources>

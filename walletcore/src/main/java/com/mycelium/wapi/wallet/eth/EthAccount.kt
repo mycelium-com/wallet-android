@@ -42,6 +42,7 @@ import java.io.IOException
 import java.math.BigInteger
 import java.nio.charset.StandardCharsets
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 import java.util.logging.Level
 
 class EthAccount(private val chainId: Long,
@@ -77,9 +78,11 @@ class EthAccount(private val chainId: Long,
     @Throws(InsufficientFundsException::class, BuildTransactionException::class)
     override fun createTx(toAddress: Address, value: Value, fee: Fee, data: TransactionData?): Transaction {
         val ethTxData = data as? EthTransactionData
-        val nonce = ethTxData?.nonce ?: accountContext.nonce
+        val nonce = ethTxData?.nonce ?: nextNonce()
         val inputData = ethTxData?.inputData ?: ""
-        val gasLimit = ethTxData?.gasLimit ?: defaultGasLimit(inputData)
+        // custom limit, else the node's estimate for this recipient (filled off the main thread
+        // by estimateGasLimit()), else the static default
+        val gasLimit = ethTxData?.gasLimit ?: cachedGasLimit(toAddress.toString(), inputData) ?: defaultGasLimit(inputData)
         val gasPrice = ethTxData?.suggestedGasPrice?.let { Value.valueOf(coinType, it) } ?: (fee as FeePerKbFee).feePerKb
 
         if (toAddress !is EthAddress) {
@@ -296,6 +299,65 @@ class EthAccount(private val chainId: Long,
 
     override fun getNonce() = accountContext.nonce
 
+    private data class GasKey(val to: String, val data: String)
+    private class CachedEstimate(val estimate: GasLimitEstimate, val atMs: Long)
+    private val gasEstimates = java.util.concurrent.ConcurrentHashMap<GasKey, CachedEstimate>()
+
+    private fun gasKey(to: String, inputData: String?) =
+            GasKey(to.lowercase(), inputData?.trim()?.removePrefix("0x")?.lowercase().orEmpty())
+
+    private fun cachedEstimate(key: GasKey): GasLimitEstimate? =
+            gasEstimates[key]?.takeIf { System.currentTimeMillis() - it.atMs < GAS_ESTIMATE_TTL_MS }?.estimate
+
+    /**
+     * What the node says a tx to [to] carrying [inputData] needs. Since Pectra 21000 is no longer
+     * exact for a plain transfer: an EOA with an EIP-7702 delegation runs its delegate's code, and a
+     * contract (Safe, deposit contract) runs its receive(); both revert out of gas at 21000 and burn
+     * the fee. Estimated with 1 wei so a non-payable recipient still shows up as a revert, while the
+     * account's balance doesn't limit the simulation; the amount is left out of the cache key.
+     *
+     * Blocking (network): call off the main thread. Null when no server could answer — callers then
+     * fall back to [defaultGasLimit].
+     */
+    fun estimateGasLimit(to: String, inputData: String?): GasLimitEstimate? {
+        val key = gasKey(to, inputData)
+        cachedEstimate(key)?.let { return it }
+        val result = try {
+            blockchainService.estimateGas(receivingAddress.addressString, to, BigInteger.ONE, key.data.ifEmpty { null })
+        } catch (e: IOException) {
+            logger.log(Level.INFO, "EthAccount: gas estimate unavailable: ${e.javaClass.simpleName} ${e.message}")
+            return null
+        } catch (e: Exception) {
+            logger.log(Level.WARNING, "EthAccount: gas estimate failed: ${e.javaClass.simpleName} ${e.message}")
+            return null
+        }
+        val estimate = when (result) {
+            is GasEstimateResult.Ok -> GasLimitEstimate.Limit(bufferedGasLimit(result.gas, key.data))
+            is GasEstimateResult.Reverted -> GasLimitEstimate.WillRevert
+        }
+        gasEstimates[key] = CachedEstimate(estimate, System.currentTimeMillis())
+        return estimate
+    }
+
+    /** The estimated limit for [to] if one is cached; never touches the network. */
+    fun cachedGasLimit(to: String?, inputData: String?): BigInteger? =
+            to?.let { (cachedEstimate(gasKey(it, inputData)) as? GasLimitEstimate.Limit)?.gasLimit }
+
+    // In-memory nonce floor for this address, shared with its ERC20 accounts (see nextNonce()).
+    private val nonceFloorLock = Any()
+    private var nonceFloor: BigInteger? = null
+    private var nonceFloorAtSec = 0L
+
+    override fun broadcastNonceFloor(): BigInteger? = synchronized(nonceFloorLock) {
+        nonceFloor?.takeIf { System.currentTimeMillis() / 1000 - nonceFloorAtSec < DROP_GRACE_SECONDS }
+    }
+
+    override fun recordBroadcastNonce(next: BigInteger) = synchronized(nonceFloorLock) {
+        val current = broadcastNonceFloor()
+        if (current == null || next > current) nonceFloor = next
+        nonceFloorAtSec = System.currentTimeMillis() / 1000
+    }
+
     override fun setNonce(nonce: BigInteger) {
         accountContext.nonce = nonce
     }
@@ -455,6 +517,23 @@ class EthAccount(private val chainId: Long,
         }
 
         private const val CALLDATA_FLOOR_GAS_PER_TOKEN = 10L
+
+        /** A recipient's code rarely changes; re-estimate after this to catch a new delegation. */
+        private val GAS_ESTIMATE_TTL_MS = TimeUnit.MINUTES.toMillis(10)
+
+        /**
+         * Margin over the node's estimate: state moves between simulation and inclusion, and unused
+         * gas is refunded, so 25 % costs nothing when the estimate was right. A bare 21000 for a
+         * data-less transfer is exact (a codeless account can't consume more) and stays unbuffered,
+         * so MAX does not hold back gas that can't be spent.
+         */
+        @JvmStatic
+        fun bufferedGasLimit(estimate: BigInteger, hexData: String): BigInteger {
+            val floor = defaultGasLimit(hexData.ifEmpty { null })
+            val buffered = if (estimate <= Transfer.GAS_LIMIT && hexData.isEmpty()) Transfer.GAS_LIMIT
+                    else estimate * BigInteger.valueOf(125) / BigInteger.valueOf(100)
+            return buffered.max(floor).min(MAX_TX_GAS_LIMIT)
+        }
     }
 
     override fun archiveAccount() {
@@ -487,9 +566,11 @@ class EthAccount(private val chainId: Long,
     override fun broadcastOutgoingTransactions() = true
 
     override fun calculateMaxSpendableAmount(gasPrice: Value, ign: EthAddress?, txData: TransactionData?): Value {
-        val gp =
-            (txData as? EthTransactionData)?.suggestedGasPrice?.let { Value.valueOf(coinType, it) } ?: gasPrice
-        val gl = (txData as? EthTransactionData)?.let { it.gasLimit ?: defaultGasLimit(it.inputData) }
+        val ethData = txData as? EthTransactionData
+        val gp = ethData?.suggestedGasPrice?.let { Value.valueOf(coinType, it) } ?: gasPrice
+        val gl = ethData?.gasLimit
+            ?: cachedGasLimit(ign?.toString(), ethData?.inputData)
+            ?: ethData?.let { defaultGasLimit(it.inputData) }
             ?: typicalEstimatedTransactionSize.toBigInteger()
         val spendable = accountBalance.spendable - gp * gl
         return max(spendable, Value.zeroValue(coinType))

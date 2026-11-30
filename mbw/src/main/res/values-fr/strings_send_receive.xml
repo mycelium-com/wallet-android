@@ -163,13 +163,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[Votre <font color="#4583de">monnaie</font> est inférieure à la limite de sortie du réseau Bitcoin. Le total des frais de minage sera augmenté à %s%s !]]></string>
     <string name="fee_is_zero">La transaction pourrait ne jamais avoir lieu !</string>
     <string name="gas_limit">Limite de gaz</string>
-    <string name="gas_limit_erc20_info">Mycelium utilise 90 000 unités comme limite de gaz maximale par défaut en raison de la complexité du traitement des transactions ERC-20.\n\nLa quantité moyenne de gaz dépensée par les mineurs sur chaque transaction est d\'environ 55 500 unités.\n\nVous pouvez définir une limite de gaz inférieure mais Mycelium ne peut pas garantir que la transaction sera traitée dans ces conditions.</string>
+    <string name="gas_limit_erc20_info">Mycelium utilise 200 000 unités comme limite de gaz maximale par défaut en raison de la complexité du traitement des transactions ERC-20.\n\nLa quantité moyenne de gaz dépensée par les mineurs sur chaque transaction est d\'environ 55 500 unités.\n\nVous pouvez définir une limite de gaz inférieure mais Mycelium ne peut pas garantir que la transaction sera traitée dans ces conditions.</string>
     <string name="gas_limit_erc20_info_title">Limite de gaz (ERC-20)</string>
     <string name="gas_limit_error">La limite de gaz minimale pour les transactions du réseau Ethereum est de 21 000 unités.</string>
     <string name="gas_limit_helper">Min. 21 000 unités</string>
     <string name="gas_limit_info_desc">Quantité maximale de gaz fournie pour la transaction. Pour les transferts ETH normaux, la valeur est de 21 000.\nPour les contrats, cette valeur est plus élevée et limitée par la limite de gaz du bloc.</string>
     <string name="gas_limit_info_title">Limite de gaz</string>
-    <string name="gas_limit_warning">Vous avez défini une limite de gaz inférieure à 90 000 unités. Cela pourrait ne pas suffire au réseau Ethereum pour traiter votre transaction, alors que le gaz sera tout de même utilisé.</string>
+    <string name="gas_limit_warning">Vous avez défini une limite de gaz inférieure à 200 000 unités. Cela pourrait ne pas suffire au réseau Ethereum pour traiter votre transaction, alors que le gaz sera tout de même utilisé.</string>
     <string name="gas_price">Prix du gaz</string>
     <string name="gas_used">Gaz utilisé</string>
     <string name="given_rates_includes_transaction_fee">Le taux indiqué inclut les frais de transaction</string>
@@ -209,7 +209,7 @@
     <string name="miner_fee">Frais de minage :</string>
     <string name="miner_fee_custom">Personnalisé</string>
     <string name="miner_fee_custom_desc">Avec les frais personnalisés, nous ne savons pas combien de temps prendra la transaction</string>
-    <string name="miner_fee_erc20_info">Toutes les transactions du réseau Ethereum nécessitent de l\'ETH pour payer les frais de minage. Frais de minage = Limite de gaz * Prix du gaz (Gwei/Gas)\n\nPour vous fournir l\'estimation la plus élevée possible des frais de minage, Mycelium utilise 90 000 unités comme limite de gaz maximale par défaut en raison de la complexité du traitement des transactions ERC-20.\n\nLa quantité moyenne de gaz dépensée par les mineurs sur chaque transaction est d\'environ 55 500 unités.\n\nLes frais réels peuvent être inférieurs ou égaux selon la quantité de gaz utilisée pour traiter la transaction.</string>
+    <string name="miner_fee_erc20_info">Toutes les transactions du réseau Ethereum nécessitent de l\'ETH pour payer les frais de minage. Frais de minage = Limite de gaz * Prix du gaz (Gwei/Gas)\n\nPour vous fournir l\'estimation la plus élevée possible des frais de minage, Mycelium utilise 200 000 unités comme limite de gaz maximale par défaut en raison de la complexité du traitement des transactions ERC-20.\n\nLa quantité moyenne de gaz dépensée par les mineurs sur chaque transaction est d\'environ 55 500 unités.\n\nLes frais réels peuvent être inférieurs ou égaux selon la quantité de gaz utilisée pour traiter la transaction.</string>
     <string name="miner_fee_erc20_info_title">Frais de minage (ERC-20)</string>
     <string name="miner_fee_lowprio_name">Faible priorité</string>
     <string name="missing_tx_text">Cas les plus courants de pièces manquantes et comment les résoudre.</string>
@@ -288,4 +288,5 @@
     <string name="tx_status_replaced">Remplacée</string>
     <string name="what_is_address_type">Qu\'est-ce qu\'un type d\'adresse ?</string>
     <string name="what_is_address_type_description"><![CDATA[Il existe trois formats d\'adresses Bitcoin :<p><b>P2PKH – Legacy</b>, commençant par \"%1$s\".</p><p><b>P2SH – SegWit compatible</b>, commençant par \"%2$s\". C\'est le format par défaut.</p><p><b>Bech32 – SegWit natif</b>, commençant par \"%3$s\".</p><p>Utilisez soit <b>P2SH</b> soit <b>Bech32</b> pour recevoir des fonds si vous souhaitez envoyer des transactions SegWit à faibles frais à l\'avenir.</p><p>Bech32 est la norme la plus récente et la plus économique, mais elle n\'est pas encore largement adoptée, donc tout le monde ne peut pas y envoyer des bitcoins. Comme Bech32 n\'est pas encore largement utilisé, il pourrait être un peu plus facile pour les analystes blockchain de découvrir vos flux financiers.</p>]]></string>
+    <string name="eth_send_will_revert">Le destinataire rejette cette transaction : elle échouerait et les frais de réseau seraient perdus. Si vous êtes sûr, définissez la limite de gas manuellement dans Avancé.</string>
 </resources>

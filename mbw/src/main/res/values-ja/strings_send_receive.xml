@@ -138,13 +138,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[<font color="#4583de">おつり</font>がビットコインネットワークの出力制限を下回っています。マイナー手数料の合計は%s%sに増加します！]]></string>
     <string name="fee_is_zero">取引が成立しない可能性があります！</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Myceliumは、ERC-20取引処理の複雑さを考慮して、デフォルトの最大Gas Limitとして90,000ユニットを使用します。\n\n各取引でマイナーが使用するガスの平均量は約55,500ユニットです。\n\nより低いGas Limitを設定することもできますが、Myceliumはそのような条件下での取引処理を保証することはできません。</string>
+    <string name="gas_limit_erc20_info">Myceliumは、ERC-20取引処理の複雑さを考慮して、デフォルトの最大Gas Limitとして200,000ユニットを使用します。\n\n各取引でマイナーが使用するガスの平均量は約55,500ユニットです。\n\nより低いGas Limitを設定することもできますが、Myceliumはそのような条件下での取引処理を保証することはできません。</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Ethereumネットワーク取引の最小Gas Limitは21,000ユニットです。</string>
     <string name="gas_limit_helper">最小21,000ユニット</string>
     <string name="gas_limit_info_desc">取引に提供されるガスの最大量。通常のETH送信の場合、値は21,000です。\nコントラクトの場合、この値はより高く、ブロックガス制限によって制限されます。</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Gas Limitを90,000ユニット未満に設定しました。Ethereumネットワークがあなたの取引を処理するには十分でない可能性があり、その間もGasは使用されます。</string>
+    <string name="gas_limit_warning">Gas Limitを200,000ユニット未満に設定しました。Ethereumネットワークがあなたの取引を処理するには十分でない可能性があり、その間もGasは使用されます。</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Gas Used</string>
     <string name="given_rates_includes_transaction_fee">提示されたレートには取引手数料が含まれています</string>
@@ -182,7 +182,7 @@
     <string name="miner_fee">マイナー手数料:</string>
     <string name="miner_fee_custom">カスタム</string>
     <string name="miner_fee_custom_desc">カスタム手数料の場合、取引にかかる時間は予測できません</string>
-    <string name="miner_fee_erc20_info">Ethereum ネットワークの全ての取引にはマイナー手数料を支払うために ETH が必要です。マイナー手数料 = Gas Limit × Gas Price (Gwei/Gas)\n\nERC-20 取引処理の複雑さのため、可能な限り高いマイナー手数料の見積もりを提供するため、Mycelium はデフォルトの最大 Gas Limit として 90,000 ユニットを使用します。\n\nマイナーが各取引で消費するガスの平均量は約 55,500 ユニットです。\n\n実際の手数料は、取引の処理に使用されたガスの量に応じて、これより少ないか同等になる場合があります。</string>
+    <string name="miner_fee_erc20_info">Ethereum ネットワークの全ての取引にはマイナー手数料を支払うために ETH が必要です。マイナー手数料 = Gas Limit × Gas Price (Gwei/Gas)\n\nERC-20 取引処理の複雑さのため、可能な限り高いマイナー手数料の見積もりを提供するため、Mycelium はデフォルトの最大 Gas Limit として 200,000 ユニットを使用します。\n\nマイナーが各取引で消費するガスの平均量は約 55,500 ユニットです。\n\n実際の手数料は、取引の処理に使用されたガスの量に応じて、これより少ないか同等になる場合があります。</string>
     <string name="miner_fee_erc20_info_title">マイナー手数料 (ERC-20)</string>
     <string name="miner_fee_lowprio_name">低優先度</string>
     <string name="missing_tx_text">コインが見つからない一般的なケースとその解決方法。</string>
@@ -282,4 +282,5 @@
     <string name="warning_delete_unconfirmed_transaction">警告: これはローカルアプリから取引を削除するだけです。この機能は取引を取り消すことはできず、確認されることを防ぐこともできません。長時間確認されなかったためにネットワークがすでに取引を忘れている場合にのみ役立ちます。その場合、削除して資金に再びアクセスできます。これを行った後は同期する必要があります。ネットワークがまだ取引を知っている場合、同期直後に再び表示されます。\\n\\nローカルキャッシュから取引を削除しますか?</string>
     <string name="what_is_address_type">アドレスタイプとは?</string>
     <string name="what_is_address_type_description"><![CDATA[ビットコインのアドレス形式は 3 種類あります:<p><b>P2PKH – Legacy</b>、\"%1$s\" で始まります。</p><p><b>P2SH – SegWit 互換</b>、\"%2$s\" で始まります。これがデフォルトです。</p><p><b>Bech32 – SegWit ネイティブ</b>、\"%3$s\" で始まります。</p><p>将来低手数料の SegWit 取引を送信したい場合は、<b>P2SH</b> または <b>Bech32</b> を使用して資金を受け取ってください。</p><p>Bech32 は最も新しく、最も費用対効果の高い標準ですが、まだ広く採用されていないため、誰もがビットコインを送信できるわけではありません。Bech32 はまだ広く使われていないため、ブロックチェーン分析者があなたの資金の流れを発見することがやや容易になる可能性があります。</p>]]></string>
+    <string name="eth_send_will_revert">受取人がこの取引を拒否します。取引は失敗し、ネットワーク手数料が失われます。確実な場合は、詳細設定でガスリミットを手動で設定してください。</string>
 </resources>

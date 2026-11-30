@@ -174,7 +174,7 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[您的<font color="#4583de">找零</font>少於比特幣網路的輸出限制。礦工費總額將被增加至 %s%s！]]></string>
     <string name="fee_is_zero">交易可能永遠不會發生！</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">由於 ERC-20 交易處理的複雜性，Mycelium 預設使用 90,000 單位作為最大 Gas Limit。
+    <string name="gas_limit_erc20_info">由於 ERC-20 交易處理的複雜性，Mycelium 預設使用 200,000 單位作為最大 Gas Limit。
 
 礦工在每筆交易中花費的平均 gas 量約為 55,500 單位。
 
@@ -185,7 +185,7 @@
     <string name="gas_limit_info_desc">為交易提供的最大 gas 量。一般 ETH 轉帳的數值為 21,000。
 合約則此數值較高，並受到區塊 gas 上限約束。</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">您已將 gas limit 設定為低於 90,000 單位。對以太坊網路而言可能不足以處理您的交易，但 gas 仍會被消耗。</string>
+    <string name="gas_limit_warning">您已將 gas limit 設定為低於 200,000 單位。對以太坊網路而言可能不足以處理您的交易，但 gas 仍會被消耗。</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">已使用 Gas</string>
     <string name="given_rates_includes_transaction_fee">所示匯率已包含交易手續費</string>
@@ -226,7 +226,7 @@
     <string name="miner_fee_custom_desc">使用自訂手續費時我們不知道交易需要多久時間</string>
     <string name="miner_fee_erc20_info">所有以太坊網路交易都需要 ETH 來支付礦工費。礦工費 = Gas Limit * Gas Price (Gwei/Gas)
 
-為了向您提供最高可能的礦工費估算，由於 ERC-20 交易處理的複雜性，Mycelium 預設使用 90,000 單位作為最大 Gas Limit。
+為了向您提供最高可能的礦工費估算，由於 ERC-20 交易處理的複雜性，Mycelium 預設使用 200,000 單位作為最大 Gas Limit。
 
 礦工在每筆交易中花費的平均 gas 量約為 55,500 單位。
 
@@ -320,4 +320,5 @@ ghijklmnop</string>
     <string name="tx_status_replaced">已替換</string>
     <string name="what_is_address_type">什麼是地址類型？</string>
     <string name="what_is_address_type_description"><![CDATA[有三種比特幣地址格式：<p><b>P2PKH – 傳統</b>，以「%1$s」開頭。</p><p><b>P2SH – SegWit 相容</b>，以「%2$s」開頭。這是預設值。</p><p><b>Bech32 – SegWit 原生</b>，以「%3$s」開頭。</p><p>若您未來想傳送低手續費的 SegWit 交易，請使用 <b>P2SH</b> 或 <b>Bech32</b> 來接收資金。</p><p>Bech32 是最新且最具成本效益的標準，但尚未廣泛採用，所以並非每個人都可以將比特幣傳送至此。由於 Bech32 尚未廣泛使用，區塊鏈分析師可能更容易發現您的金流。</p>]]></string>
+    <string name="eth_send_will_revert">收款方拒絕此交易：交易將失敗，網路手續費將損失。如果確定，請在進階設定中手動設定 Gas 限額。</string>
 </resources>

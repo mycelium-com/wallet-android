@@ -6,11 +6,8 @@ import com.mycelium.bequant.remote.model.UserStatus
 import com.mycelium.wallet.WalletApplication
 import com.mycelium.wallet.external.vip.VipRetrofitFactory
 import com.mycelium.wallet.external.vip.model.ActivateVipRequest
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 
 class StatusRepository {
     private val vipApi by lazy { VipRetrofitFactory().createApi() }
@@ -22,24 +19,33 @@ class StatusRepository {
     private val _statusFlow = MutableStateFlow(UserStatus.REGULAR)
     val statusFlow = _statusFlow.asStateFlow()
 
-    init {
-        val localStatus = getLocalStatus()
-        if (localStatus != null) {
-            _statusFlow.value = localStatus
-        } else {
-            GlobalScope.launch(Dispatchers.IO) {
-                try {
-                    val checkResult = vipApi.check()
-                    // if user is VIP than response contains his code else response contains empty string
-                    val isVIP = checkResult.vipCode.isNotEmpty()
-                    val status = if (isVIP) UserStatus.VIP else UserStatus.REGULAR
-                    preference.edit { putString(VIP_STATUS_KEY, status.name) }
-                    _statusFlow.value = status
-                } catch (_: Exception) {
-                }
-            }
-        }
-    }
+    /**
+     * VIP exchange is switched off: everybody, including former VIP users, gets [UserStatus.REGULAR]
+     * and swaps through the regular Changelly API. The stored status is left untouched and only used
+     * by [wasVip] so orders created through the VIP backend earlier can still be looked up.
+     */
+    val wasVip: Boolean
+        get() = getLocalStatus()?.isVIP() == true
+
+    // VIP exchange disabled — no status restore / server check.
+    // init {
+    //     val localStatus = getLocalStatus()
+    //     if (localStatus != null) {
+    //         _statusFlow.value = localStatus
+    //     } else {
+    //         GlobalScope.launch(Dispatchers.IO) {
+    //             try {
+    //                 val checkResult = vipApi.check()
+    //                 // if user is VIP than response contains his code else response contains empty string
+    //                 val isVIP = checkResult.vipCode.isNotEmpty()
+    //                 val status = if (isVIP) UserStatus.VIP else UserStatus.REGULAR
+    //                 preference.edit { putString(VIP_STATUS_KEY, status.name) }
+    //                 _statusFlow.value = status
+    //             } catch (_: Exception) {
+    //             }
+    //         }
+    //     }
+    // }
 
     suspend fun applyVIPCode(code: String): UserStatus {
         val response = vipApi.activate(ActivateVipRequest(code))

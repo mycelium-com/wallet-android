@@ -166,13 +166,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[Su <font color="#4583de">cambio</font> es menor que el límite de salida de la red Bitcoin. ¡La comisión total del minero se incrementará a %s%s!]]></string>
     <string name="fee_is_zero">¡La transacción podría no ocurrir nunca!</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium usa 90 000 unidades como Gas Limit máximo predeterminado debido a la complejidad del procesamiento de transacciones ERC-20.\n\nLa cantidad media de gas gastada por los mineros en cada transacción es de ~ 55 500 unidades.\n\nPuede establecer un Gas Limit menor pero Mycelium no puede garantizar que la transacción se procese en tales condiciones.</string>
+    <string name="gas_limit_erc20_info">Mycelium usa 200 000 unidades como Gas Limit máximo predeterminado debido a la complejidad del procesamiento de transacciones ERC-20.\n\nLa cantidad media de gas gastada por los mineros en cada transacción es de ~ 55 500 unidades.\n\nPuede establecer un Gas Limit menor pero Mycelium no puede garantizar que la transacción se procese en tales condiciones.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">El gas limit mínimo para transacciones de la red Ethereum es de 21 000 unidades.</string>
     <string name="gas_limit_helper">Mín 21 000 unidades</string>
     <string name="gas_limit_info_desc">Cantidad máxima de gas proporcionada para la transacción. Para transferencias normales de ETH, el valor es 21 000.\nPara contratos este valor es mayor y está limitado por el gas limit del bloque.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Ha establecido un gas limit por debajo de 90 000 unidades. Puede no ser suficiente para que la red Ethereum procese su transacción, mientras el gas seguirá siendo utilizado.</string>
+    <string name="gas_limit_warning">Ha establecido un gas limit por debajo de 200 000 unidades. Puede no ser suficiente para que la red Ethereum procese su transacción, mientras el gas seguirá siendo utilizado.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Gas usado</string>
     <string name="given_rates_includes_transaction_fee">La tasa indicada incluye la comisión de transacción</string>
@@ -212,7 +212,7 @@
     <string name="miner_fee">Comisiones de minero:</string>
     <string name="miner_fee_custom">Personalizada</string>
     <string name="miner_fee_custom_desc">Con la comisión personalizada no sabemos cuánto tardará la transacción</string>
-    <string name="miner_fee_erc20_info">Todas las transacciones de la red Ethereum requieren ETH para pagar la comisión del minero. Comisión del minero = Gas Limit * Gas Price (Gwei/Gas)\n\nPara proporcionarle la mayor estimación posible de comisión del minero, Mycelium usa 90 000 unidades como Gas Limit máximo predeterminado debido a la complejidad del procesamiento de transacciones ERC-20.\n\nLa cantidad media de gas gastada por los mineros en cada transacción es de ~ 55 500 unidades.\n\nLa comisión real puede ser menor o igual dependiendo de la cantidad de gas usada para procesar la transacción.</string>
+    <string name="miner_fee_erc20_info">Todas las transacciones de la red Ethereum requieren ETH para pagar la comisión del minero. Comisión del minero = Gas Limit * Gas Price (Gwei/Gas)\n\nPara proporcionarle la mayor estimación posible de comisión del minero, Mycelium usa 200 000 unidades como Gas Limit máximo predeterminado debido a la complejidad del procesamiento de transacciones ERC-20.\n\nLa cantidad media de gas gastada por los mineros en cada transacción es de ~ 55 500 unidades.\n\nLa comisión real puede ser menor o igual dependiendo de la cantidad de gas usada para procesar la transacción.</string>
     <string name="miner_fee_erc20_info_title">Comisión del minero (ERC-20)</string>
     <string name="miner_fee_lowprio_name">Baja prioridad</string>
     <string name="miner_fee_normal_name">Normal</string>
@@ -288,4 +288,5 @@
     <string name="tx_status_replaced">Reemplazada</string>
     <string name="what_is_address_type">¿Qué es un tipo de dirección?</string>
     <string name="what_is_address_type_description"><![CDATA[Hay tres formatos de dirección Bitcoin:<p><b>P2PKH – Legacy</b>, comenzando con \"%1$s\".</p><p><b>P2SH – SegWit compatible</b>, comenzando con \"%2$s\". Esta es la opción predeterminada.</p><p><b>Bech32 – SegWit nativo</b>, comenzando con \"%3$s\".</p><p>Use <b>P2SH</b> o <b>Bech32</b> para recibir fondos si desea enviar transacciones SegWit con baja comisión en el futuro.</p><p>Bech32 es el estándar más nuevo y rentable, pero aún no se ha adoptado ampliamente, por lo que no todos pueden enviarle bitcoins. Como Bech32 aún no se usa ampliamente, podría ser un poco más fácil para los analistas de blockchain descubrir su flujo de efectivo.</p>]]></string>
+    <string name="eth_send_will_revert">El destinatario rechaza esta transacción: fallaría y se perdería la comisión de red. Si estás seguro, establece el límite de gas manualmente en Avanzado.</string>
 </resources>

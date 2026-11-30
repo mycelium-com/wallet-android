@@ -47,8 +47,10 @@ object Changelly2Repository {
         toNetwork: String? = null,
     ) =
         doRequest(scope, {
-            val isVip = userRepository.statusFlow.value.isVIP()
-            val api = if (isVip) viperApi else changellyApi
+            // VIP exchange disabled: always quote through the regular Changelly API.
+            // val isVip = userRepository.statusFlow.value.isVIP()
+            // val api = if (isVip) viperApi else changellyApi
+            val api = changellyApi
             api.getFixRateForAmount(exportSymbol(from), exportSymbol(to), amount, fromNetwork, toNetwork)
         }, success, error, finally)
 
@@ -74,10 +76,11 @@ object Changelly2Repository {
         fromAddresses: List<String>,
         changellyOnly: Boolean,
     ): ChangellyResponse<ChangellyTransactionOffer> {
-        val isVip = userRepository.statusFlow.value.isVIP()
+        // VIP exchange disabled: orders are always created through the regular Changelly API.
+        // val isVip = userRepository.statusFlow.value.isVIP()
         val fromSymbol = exportSymbol(from)
         val toSymbol = exportSymbol(to)
-        if (!isVip || changellyOnly) {
+        // if (!isVip || changellyOnly) {
             return changellyApi.createFixTransaction(
                 fromSymbol,
                 toSymbol,
@@ -87,28 +90,31 @@ object Changelly2Repository {
                 refundAddress,
                 fromAddresses,
             )
-        }
-        try {
-            return viperApi.createFixTransaction(
-                fromSymbol,
-                toSymbol,
-                amount,
-                addressTo,
-                rateId,
-                refundAddress,
-            )
-        } catch (e: Exception) {
-            // Http exception with 401 unauthorized code means that user isn't vip anymore
-            if (e is HttpException && e.code() == 401) {
-                userRepository.dropStatus()
-                throw ViperStatusException(e)
-            }
-            throw ViperUnexpectedException(e)
-        }
+        // }
+        // try {
+        //     return viperApi.createFixTransaction(
+        //         fromSymbol,
+        //         toSymbol,
+        //         amount,
+        //         addressTo,
+        //         rateId,
+        //         refundAddress,
+        //     )
+        // } catch (e: Exception) {
+        //     // Http exception with 401 unauthorized code means that user isn't vip anymore
+        //     if (e is HttpException && e.code() == 401) {
+        //         userRepository.dropStatus()
+        //         throw ViperStatusException(e)
+        //     }
+        //     throw ViperUnexpectedException(e)
+        // }
     }
 
     suspend fun getTransaction(id: String): ChangellyResponse<List<ChangellyTransaction>> {
-        val isVip = userRepository.statusFlow.value.isVIP()
+        // VIP exchange disabled; former VIP users may still have orders created on the VIP backend,
+        // so keep looking them up there (failures are swallowed below).
+        // val isVip = userRepository.statusFlow.value.isVIP()
+        val isVip = userRepository.wasVip
         val changellyTransactions = changellyApi.getTransaction(id)
         if (!isVip) return changellyTransactions
         if (changellyTransactions.result?.any { it.id == id } == true) return changellyTransactions
@@ -122,7 +128,9 @@ object Changelly2Repository {
     }
 
     suspend fun getTransactions(ids: List<String>): ChangellyResponse<List<ChangellyTransaction>> {
-        val isVip = userRepository.statusFlow.value.isVIP()
+        // see getTransaction(): old VIP orders are still looked up on the VIP backend
+        // val isVip = userRepository.statusFlow.value.isVIP()
+        val isVip = userRepository.wasVip
         if (!isVip) return changellyApi.getTransactions(ids)
         val changellyTransactionsDeferred = withContext(Dispatchers.IO) {
             async { changellyApi.getTransactions(ids) }

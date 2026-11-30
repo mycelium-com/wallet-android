@@ -206,11 +206,11 @@
     <string name="erc20_highest_possible_fee_info"><![CDATA[Dies ist die maximal mögliche Gebühr, die für das Versenden der Transaktion von <b>ETH %s</b> anfallen kann. Höchstwahrscheinlich wird die Gebühr jedoch %s%s nicht überschreiten. Weitere Details finden Sie unter <u>Miner-Gebühren-Berechnung</u>.]]></string>
     <string name="all_ethereum_network_transactions">Alle Transaktionen im Ethereum-Netzwerk erfordern ETH zur Bezahlung der Miner-Gebühren.</string>
     <string name="miner_fee_erc20_info_title">Miner-Gebühr (ERC-20)</string>
-    <string name="miner_fee_erc20_info">Alle Transaktionen im Ethereum-Netzwerk erfordern ETH zur Bezahlung der Miner-Gebühren. Miner-Gebühr = Gas Limit * Gas Price (Gwei/Gas)\n\nUm Ihnen die höchstmögliche Gebührenschätzung zu bieten, verwendet Mycelium standardmäßig 90.000 Einheiten als maximales Gas Limit, da ERC-20-Transaktionen komplex zu verarbeiten sind.\n\nDurchschnittlich werden von Minern etwa 55.500 Einheiten Gas pro Transaktion verbraucht.\n\nDie tatsächliche Gebühr kann geringer oder gleich sein, abhängig davon, wie viel Gas für die Verarbeitung der Transaktion tatsächlich benötigt wird.</string>
+    <string name="miner_fee_erc20_info">Alle Transaktionen im Ethereum-Netzwerk erfordern ETH zur Bezahlung der Miner-Gebühren. Miner-Gebühr = Gas Limit * Gas Price (Gwei/Gas)\n\nUm Ihnen die höchstmögliche Gebührenschätzung zu bieten, verwendet Mycelium standardmäßig 200.000 Einheiten als maximales Gas Limit, da ERC-20-Transaktionen komplex zu verarbeiten sind.\n\nDurchschnittlich werden von Minern etwa 55.500 Einheiten Gas pro Transaktion verbraucht.\n\nDie tatsächliche Gebühr kann geringer oder gleich sein, abhängig davon, wie viel Gas für die Verarbeitung der Transaktion tatsächlich benötigt wird.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
-    <string name="gas_limit_erc20_info">Mycelium verwendet standardmäßig 90.000 Einheiten als maximales Gas Limit, da ERC-20-Transaktionen komplex zu verarbeiten sind.\n\nDurchschnittlich werden von Minern etwa 55.500 Einheiten Gas pro Transaktion verbraucht.\n\nSie können ein niedrigeres Gas Limit festlegen, aber Mycelium kann nicht garantieren, dass die Transaktion unter diesen Bedingungen verarbeitet wird.</string>
+    <string name="gas_limit_erc20_info">Mycelium verwendet standardmäßig 200.000 Einheiten als maximales Gas Limit, da ERC-20-Transaktionen komplex zu verarbeiten sind.\n\nDurchschnittlich werden von Minern etwa 55.500 Einheiten Gas pro Transaktion verbraucht.\n\nSie können ein niedrigeres Gas Limit festlegen, aber Mycelium kann nicht garantieren, dass die Transaktion unter diesen Bedingungen verarbeitet wird.</string>
     <string name="gas_limit_helper">Mindestens 21.000 Einheiten</string>
-    <string name="gas_limit_warning">Sie haben ein Gas Limit unter 90.000 Einheiten festgelegt. Dies könnte für die Verarbeitung Ihrer Transaktion im Ethereum-Netzwerk unzureichend sein, während Gas trotzdem verbraucht wird.</string>
+    <string name="gas_limit_warning">Sie haben ein Gas Limit unter 200.000 Einheiten festgelegt. Dies könnte für die Verarbeitung Ihrer Transaktion im Ethereum-Netzwerk unzureichend sein, während Gas trotzdem verbraucht wird.</string>
     <string name="gas_limit_error">Das minimale Gas Limit für Transaktionen im Ethereum-Netzwerk beträgt 21.000 Einheiten.</string>
     <string name="next_fee_update_in_s">Nächstes Update in %ds</string>
     <string name="received">Empfangen</string>
@@ -287,4 +287,5 @@
     <string name="tx_status_failed">Fehlgeschlagen (on-chain rückgängig gemacht)</string>
     <string name="tx_status_pending">Ausstehend</string>
     <string name="tx_status_replaced">Ersetzt</string>
+    <string name="eth_send_will_revert">Der Empfänger lehnt diese Transaktion ab: Sie würde fehlschlagen und die Netzwerkgebühr wäre verloren. Wenn Sie sicher sind, legen Sie das Gaslimit unter Erweitert manuell fest.</string>
 </resources>

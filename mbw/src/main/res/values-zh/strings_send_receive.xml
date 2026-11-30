@@ -167,13 +167,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[您的<font color="#4583de">找零</font>少于比特币网络输出限额。总矿工手续费将提高到 %s%s！]]></string>
     <string name="fee_is_zero">交易可能永远无法完成！</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">由于 ERC-20 交易处理的复杂性，Mycelium 默认使用 90 000 单位作为最大 Gas Limit。\n\n矿工在每笔交易中花费的平均 gas 量约为 55 500 单位。\n\n您可以设置较低的 Gas Limit，但 Mycelium 不能保证交易能够在该条件下处理。</string>
+    <string name="gas_limit_erc20_info">由于 ERC-20 交易处理的复杂性，Mycelium 默认使用 200 000 单位作为最大 Gas Limit。\n\n矿工在每笔交易中花费的平均 gas 量约为 55 500 单位。\n\n您可以设置较低的 Gas Limit，但 Mycelium 不能保证交易能够在该条件下处理。</string>
     <string name="gas_limit_erc20_info_title">Gas Limit（ERC-20）</string>
     <string name="gas_limit_error">以太坊网络交易的最低 gas limit 为 21 000 单位。</string>
     <string name="gas_limit_helper">最少 21 000 单位</string>
     <string name="gas_limit_info_desc">为交易提供的最大 gas 量。对于普通的 ETH 转账，该值为 21,000。\n对于合约调用，此值更高，且受区块 gas limit 限制。</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">您已将 gas limit 设置为低于 90 000 单位。这可能不足以让以太坊网络处理您的交易，但 Gas 仍将被消耗。</string>
+    <string name="gas_limit_warning">您已将 gas limit 设置为低于 200 000 单位。这可能不足以让以太坊网络处理您的交易，但 Gas 仍将被消耗。</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">已使用 Gas</string>
     <string name="given_rates_includes_transaction_fee">给出的汇率已包含交易手续费</string>
@@ -212,7 +212,7 @@
     <string name="miner_fee">矿工手续费：</string>
     <string name="miner_fee_custom">自定义</string>
     <string name="miner_fee_custom_desc">使用自定义手续费时，我们无法预测交易需要多长时间</string>
-    <string name="miner_fee_erc20_info">所有以太坊网络交易都需要 ETH 来支付矿工手续费。矿工手续费 = Gas Limit × Gas Price（Gwei/Gas）\n\n为了为您提供最高的矿工手续费估算，由于 ERC-20 交易处理的复杂性，Mycelium 默认使用 90 000 单位作为最大 Gas Limit。\n\n矿工在每笔交易中花费的平均 gas 量约为 55 500 单位。\n\n实际手续费可能小于或等于此估算值，具体取决于处理交易使用的 gas 量。</string>
+    <string name="miner_fee_erc20_info">所有以太坊网络交易都需要 ETH 来支付矿工手续费。矿工手续费 = Gas Limit × Gas Price（Gwei/Gas）\n\n为了为您提供最高的矿工手续费估算，由于 ERC-20 交易处理的复杂性，Mycelium 默认使用 200 000 单位作为最大 Gas Limit。\n\n矿工在每笔交易中花费的平均 gas 量约为 55 500 单位。\n\n实际手续费可能小于或等于此估算值，具体取决于处理交易使用的 gas 量。</string>
     <string name="miner_fee_erc20_info_title">矿工手续费（ERC-20）</string>
     <string name="miner_fee_lowprio_name">低优先级</string>
     <string name="missing_tx_text">硬币丢失的最常见情况以及如何解决。</string>
@@ -287,4 +287,5 @@
     <string name="tx_status_replaced">已替换</string>
     <string name="what_is_address_type">什么是地址类型？</string>
     <string name="what_is_address_type_description"><![CDATA[有三种比特币地址格式：<p><b>P2PKH – 旧版</b>，以「%1$s」开头。</p><p><b>P2SH – SegWit 兼容</b>，以「%2$s」开头。这是默认值。</p><p><b>Bech32 – SegWit 原生</b>，以「%3$s」开头。</p><p>如果您将来想发送低手续费的 SegWit 交易，请使用 <b>P2SH</b> 或 <b>Bech32</b> 接收资金。</p><p>Bech32 是最新且最具成本效益的标准，但尚未被广泛采用，因此并非每个人都能向其发送比特币。由于 Bech32 尚未广泛使用，区块链分析人员可能更容易发现您的资金流动。</p>]]></string>
+    <string name="eth_send_will_revert">收款方拒绝此交易：交易将失败，网络手续费将损失。如果确定，请在高级设置中手动设置 Gas 限额。</string>
 </resources>

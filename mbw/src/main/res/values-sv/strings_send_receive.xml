@@ -135,13 +135,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[Din <font color="#4583de">växel</font> är mindre än Bitcoin-nätverkets utdatagräns. Den totala miner-avgiften kommer att ökas till %s%s!]]></string>
     <string name="fee_is_zero">Transaktionen kanske aldrig genomförs!</string>
     <string name="gas_limit">Gas Limit</string>
-    <string name="gas_limit_erc20_info">Mycelium använder 90 000 enheter som standard maximal Gas Limit på grund av komplexiteten i bearbetning av ERC-20-transaktioner.\n\nGenomsnittlig mängd gas som spenderas av miners på varje transaktion är ~ 55 500 enheter.\n\nDu kan ställa in en lägre Gas Limit men Mycelium kan inte garantera att transaktionen bearbetas under sådana villkor.</string>
+    <string name="gas_limit_erc20_info">Mycelium använder 200 000 enheter som standard maximal Gas Limit på grund av komplexiteten i bearbetning av ERC-20-transaktioner.\n\nGenomsnittlig mängd gas som spenderas av miners på varje transaktion är ~ 55 500 enheter.\n\nDu kan ställa in en lägre Gas Limit men Mycelium kan inte garantera att transaktionen bearbetas under sådana villkor.</string>
     <string name="gas_limit_erc20_info_title">Gas Limit (ERC-20)</string>
     <string name="gas_limit_error">Minsta gas limit för transaktioner i Ethereum-nätverket är 21 000 enheter.</string>
     <string name="gas_limit_helper">Min 21 000 enheter</string>
     <string name="gas_limit_info_desc">Maximal mängd gas som tillhandahålls för transaktionen. För normala ETH-överföringar är värdet 21 000.\nFör kontrakt är detta värde högre och begränsas av blockets gas limit.</string>
     <string name="gas_limit_info_title">Gas Limit</string>
-    <string name="gas_limit_warning">Du har ställt in gas limit under 90 000 enheter. Det kanske inte räcker för Ethereum-nätverket att bearbeta din transaktion, medan gasen ändå förbrukas.</string>
+    <string name="gas_limit_warning">Du har ställt in gas limit under 200 000 enheter. Det kanske inte räcker för Ethereum-nätverket att bearbeta din transaktion, medan gasen ändå förbrukas.</string>
     <string name="gas_price">Gas Price</string>
     <string name="gas_used">Förbrukad gas</string>
     <string name="given_rates_includes_transaction_fee">Angiven kurs inkluderar transaktionsavgift</string>
@@ -185,7 +185,7 @@
     <string name="miner_fee">Mining-avgifter:</string>
     <string name="miner_fee_custom">Anpassad</string>
     <string name="miner_fee_custom_desc">Med den anpassade avgiften vet vi inte hur lång tid transaktionen tar</string>
-    <string name="miner_fee_erc20_info">Alla transaktioner i Ethereum-nätverket kräver ETH för att betala mining-avgift. Mining-avgift = Gas Limit * Gas Price (Gwei/Gas)\n\nFör att ge dig högsta möjliga uppskattning av mining-avgiften använder Mycelium 90 000 enheter som standardmaximalt Gas Limit på grund av komplexiteten i bearbetningen av ERC-20-transaktioner.\n\nGenomsnittlig mängd gas som spenderas av miners på varje transaktion är ~ 55 500 enheter.\n\nFaktisk avgift kan vara mindre eller lika beroende på hur mycket gas som används för att behandla transaktionen.</string>
+    <string name="miner_fee_erc20_info">Alla transaktioner i Ethereum-nätverket kräver ETH för att betala mining-avgift. Mining-avgift = Gas Limit * Gas Price (Gwei/Gas)\n\nFör att ge dig högsta möjliga uppskattning av mining-avgiften använder Mycelium 200 000 enheter som standardmaximalt Gas Limit på grund av komplexiteten i bearbetningen av ERC-20-transaktioner.\n\nGenomsnittlig mängd gas som spenderas av miners på varje transaktion är ~ 55 500 enheter.\n\nFaktisk avgift kan vara mindre eller lika beroende på hur mycket gas som används för att behandla transaktionen.</string>
     <string name="miner_fee_erc20_info_title">Mining-avgift (ERC-20)</string>
     <string name="miner_fee_lowprio_name">Låg prioritet</string>
     <string name="miner_fee_normal_name">Normal</string>
@@ -288,4 +288,5 @@
     <string name="warning_delete_unconfirmed_transaction">VARNING: Detta tar bara bort transaktionen från den lokala appen. Denna funktion kan inte ångra en transaktion och kan inte förhindra att den bekräftas. Den är endast användbar om nätverket redan har glömt transaktionen eftersom den inte bekräftades under lång tid. I så fall kan du ta bort den för att komma åt medlen igen. Du måste synkronisera efter att ha gjort detta. Om nätverket fortfarande känner till transaktionen kommer den att dyka upp igen direkt efter synkronisering.\\n\\nVill du ta bort transaktionen från den lokala cachen?</string>
     <string name="what_is_address_type">Vad är en adresstyp?</string>
     <string name="what_is_address_type_description"><![CDATA[Det finns tre Bitcoin-adressformat:<p><b>P2PKH – Legacy</b>, börjar med \"%1$s\".</p><p><b>P2SH – SegWit-kompatibel</b>, börjar med \"%2$s\". Detta är standard.</p><p><b>Bech32 – SegWit native</b>, börjar med \"%3$s\".</p><p>Använd antingen <b>P2SH</b> eller <b>Bech32</b> för att ta emot medel om du vill skicka SegWit-transaktioner med låg avgift i framtiden.</p><p>Bech32 är den nyaste och mest kostnadseffektiva standarden, men den är ännu inte allmänt antagen, så alla kan inte skicka bitcoins till den. Eftersom Bech32 ännu inte används brett kan det vara lite lättare för blockchain-analytiker att upptäcka ditt kassaflöde.</p>]]></string>
+    <string name="eth_send_will_revert">Mottagaren avvisar den här transaktionen: den skulle misslyckas och nätverksavgiften gå förlorad. Om du är säker kan du ange gasgränsen manuellt under Avancerat.</string>
 </resources>

@@ -258,4 +258,5 @@
     <string name="tx_status_replaced">Sostituita</string>
     <string name="what_is_address_type">Cos\'è il tipo di indirizzo</string>
     <string name="what_is_address_type_description"><![CDATA[Esistono tre formati di indirizzo Bitcoin:<p><b>P2PKH \u2013 Legacy</b>, che inizia con \"%1$s\".</p><p><b>P2SH \u2013 SegWit compatibile</b>, che inizia con \"%2$s\". Questo è il valore predefinito.</p><p><b>Bech32 \u2013 SegWit nativo</b>, che inizia con \"%3$s\".</p><p>Usa <b>P2SH</b> o <b>Bech32</b> per ricevere fondi se desideri inviare in futuro transazioni SegWit a basso costo.</p><p>Bech32 è lo standard più recente e conveniente, ma non è ancora ampiamente adottato, quindi non tutti possono inviarti bitcoin. Poiché Bech32 non è ancora ampiamente utilizzato, potrebbe essere un po\' più facile per gli analisti della blockchain scoprire il tuo flusso di denaro.</p>]]></string>
+    <string name="eth_send_will_revert">Il destinatario rifiuta questa transazione: fallirebbe e la commissione di rete andrebbe persa. Se sei sicuro, imposta manualmente il limite di gas in Avanzate.</string>
 </resources>

@@ -23,6 +23,7 @@ import com.mycelium.wapi.wallet.erc20.ERC20Account
 import com.mycelium.wapi.wallet.erc20.ERC20Account.Companion.TOKEN_TRANSFER_GAS_LIMIT
 import com.mycelium.wapi.wallet.eth.AbstractEthERC20Account
 import com.mycelium.wapi.wallet.eth.EthAccount
+import com.mycelium.wapi.wallet.eth.GasLimitEstimate
 import com.mycelium.wapi.wallet.eth.EthTransactionData
 import com.mycelium.wapi.wallet.eth.aa.AATransactionManager
 import com.mycelium.wapi.wallet.eth.aa.FeeQuote
@@ -507,8 +508,30 @@ class SendEthModel(application: Application,
         }
     }
 
+    /** The node predicts the current ETH send reverts (see [checkEthRecipientGas]). */
+    @Volatile
+    private var ethSendWillRevert = false
+
+    /**
+     * Plain ETH send without a custom gas limit: ask the node what the recipient needs (runs on the
+     * rebuild's background thread; [EthAccount.createTx] then picks the cached estimate up). A
+     * predicted revert blocks the send; a custom gas limit in Advanced is the user's override.
+     */
+    private fun checkEthRecipientGas(): TransactionStatus? {
+        val eth = account as? EthAccount ?: return null
+        val to = receivingAddress.value?.toString() ?: return null
+        if (gasLimit.value != null) return null
+        if (eth.estimateGasLimit(to, inputData.value) is GasLimitEstimate.WillRevert) {
+            ethSendWillRevert = true
+            return TransactionStatus.BUILD_ERROR
+        }
+        return null
+    }
+
     override fun validateExtra(toSend: Value): TransactionStatus? {
+        ethSendWillRevert = false
         if (advancedInputInvalid) return TransactionStatus.MISSING_ARGUMENTS
+        checkEthRecipientGas()?.let { return it }
         if (!isTokenFeeMode()) return null
         val quote = currentQuote ?: return TransactionStatus.MISSING_ARGUMENTS
         if (toSend + Value.valueOf(account.coinType, quote.maxTokenAmount) > account.accountBalance.spendable) {
@@ -519,6 +542,8 @@ class SendEthModel(application: Application,
 
     override fun updateErrorMessage(transactionStatus: TransactionStatus) {
         when {
+            transactionStatus == TransactionStatus.BUILD_ERROR && ethSendWillRevert ->
+                errorText.postValue(context.getString(R.string.eth_send_will_revert))
             // the invalid Advanced field carries its own "Not valid value" error; repeating it
             // under the Amount pointed at the wrong field (R5B-04)
             transactionStatus == TransactionStatus.MISSING_ARGUMENTS && advancedInputInvalid ->
@@ -604,7 +629,9 @@ class SendEthModel(application: Application,
             ?: if (gl != null && gasLimitStatus.value?.isValid != false) {
                 gl.toInt()
             } else if (account is EthAccount) {
-                EthAccount.defaultGasLimit((transactionData.value as? EthTransactionData)?.inputData).toInt()
+                val data = (transactionData.value as? EthTransactionData)?.inputData
+                (account.cachedGasLimit(receivingAddress.value?.toString(), data)
+                        ?: EthAccount.defaultGasLimit(data)).toInt()
             } else {
                 account.typicalEstimatedTransactionSize
             }

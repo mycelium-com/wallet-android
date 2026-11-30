@@ -167,13 +167,13 @@
     <string name="fee_change_warning" formatted="false"><![CDATA[Vaše <font color="#4583de">vrácení</font> je menší než limit výstupu sítě Bitcoin. Celkový poplatek pro těžaře bude zvýšen o %s%s!]]></string>
     <string name="fee_is_zero">Transakce se nemusí nikdy uskutečnit!</string>
     <string name="gas_limit">Gas limit</string>
-    <string name="gas_limit_erc20_info">Mycelium používá 90 000 jednotek jako výchozí maximální gas limit kvůli složitosti zpracování ERC-20 transakcí.\n\nPrůměrné množství gas spotřebovaného těžaři na každou transakci je ~ 55 500 jednotek.\n\nMůžete nastavit nižší gas limit, ale Mycelium nemůže zaručit, že transakce bude za takových podmínek zpracována.</string>
+    <string name="gas_limit_erc20_info">Mycelium používá 200 000 jednotek jako výchozí maximální gas limit kvůli složitosti zpracování ERC-20 transakcí.\n\nPrůměrné množství gas spotřebovaného těžaři na každou transakci je ~ 55 500 jednotek.\n\nMůžete nastavit nižší gas limit, ale Mycelium nemůže zaručit, že transakce bude za takových podmínek zpracována.</string>
     <string name="gas_limit_erc20_info_title">Gas limit (ERC-20)</string>
     <string name="gas_limit_error">Minimální gas limit pro transakce v síti Ethereum je 21 000 jednotek.</string>
     <string name="gas_limit_helper">Min 21 000 jednotek</string>
     <string name="gas_limit_info_desc">Maximální množství gas poskytnuté pro transakci. Pro běžné ETH převody je hodnota 21 000.\nPro smart kontrakty je tato hodnota vyšší a omezena gas limitem bloku.</string>
     <string name="gas_limit_info_title">Gas limit</string>
-    <string name="gas_limit_warning">Nastavili jste gas limit pod 90 000 jednotek. Pro síť Ethereum to nemusí být dostatečné pro zpracování vaší transakce, ale gas bude přesto použit.</string>
+    <string name="gas_limit_warning">Nastavili jste gas limit pod 200 000 jednotek. Pro síť Ethereum to nemusí být dostatečné pro zpracování vaší transakce, ale gas bude přesto použit.</string>
     <string name="gas_price">Gas price</string>
     <string name="gas_used">Použitý gas</string>
     <string name="given_rates_includes_transaction_fee">Uvedený kurz zahrnuje transakční poplatek</string>
@@ -213,7 +213,7 @@
     <string name="miner_fee">Poplatky pro těžaře:</string>
     <string name="miner_fee_custom">Vlastní</string>
     <string name="miner_fee_custom_desc">U vlastního poplatku nevíme, jak dlouho transakce potrvá</string>
-    <string name="miner_fee_erc20_info">Všechny transakce v síti Ethereum vyžadují ETH k zaplacení poplatku pro těžaře. Poplatek pro těžaře = Gas limit * Gas price (Gwei/Gas)\n\nPro poskytnutí nejvyššího možného odhadu poplatku pro těžaře používá Mycelium 90 000 jednotek jako výchozí maximální gas limit kvůli složitosti zpracování ERC-20 transakcí.\n\nPrůměrné množství gas spotřebovaného těžaři na každou transakci je ~ 55 500 jednotek.\n\nSkutečný poplatek může být nižší nebo stejný v závislosti na množství gas použitého ke zpracování transakce.</string>
+    <string name="miner_fee_erc20_info">Všechny transakce v síti Ethereum vyžadují ETH k zaplacení poplatku pro těžaře. Poplatek pro těžaře = Gas limit * Gas price (Gwei/Gas)\n\nPro poskytnutí nejvyššího možného odhadu poplatku pro těžaře používá Mycelium 200 000 jednotek jako výchozí maximální gas limit kvůli složitosti zpracování ERC-20 transakcí.\n\nPrůměrné množství gas spotřebovaného těžaři na každou transakci je ~ 55 500 jednotek.\n\nSkutečný poplatek může být nižší nebo stejný v závislosti na množství gas použitého ke zpracování transakce.</string>
     <string name="miner_fee_erc20_info_title">Poplatek pro těžaře (ERC-20)</string>
     <string name="miner_fee_lowprio_name">Nízká priorita</string>
     <string name="missing_tx_text">Nejčastější případy chybějících mincí a jak je vyřešit.</string>
@@ -288,4 +288,5 @@
     <string name="tx_status_replaced">Nahrazeno</string>
     <string name="what_is_address_type">Co je typ adresy?</string>
     <string name="what_is_address_type_description"><![CDATA[Existují tři formáty Bitcoin adres:<p><b>P2PKH – Legacy</b>, začínající na \"%1$s\".</p><p><b>P2SH – kompatibilní se SegWit</b>, začínající na \"%2$s\". Toto je výchozí.</p><p><b>Bech32 – nativní SegWit</b>, začínající na \"%3$s\".</p><p>Použijte <b>P2SH</b> nebo <b>Bech32</b> pro příjem prostředků, pokud chcete v budoucnu odesílat SegWit transakce s nízkými poplatky.</p><p>Bech32 je nejnovější a nejúspornější standard, ale ještě není široce přijat, takže ne každý vám může poslat bitcoiny na takovou adresu. Protože Bech32 zatím není široce používán, může být pro analytiky blockchainu o něco snazší zjistit váš peněžní tok.</p>]]></string>
+    <string name="eth_send_will_revert">Příjemce tuto transakci odmítá: selže a síťový poplatek propadne. Pokud jste si jisti, nastavte limit gasu ručně v sekci Pokročilé.</string>
 </resources>
