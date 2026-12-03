@@ -225,8 +225,8 @@ android {
     compileSdk = libs.versions.android.compileSdk.get().toInteger()
 
     defaultConfig {
-        versionCode 3230004
-        versionName '3.23.0.4'
+        versionCode 3230005
+        versionName '3.23.0.5'
 
         minSdk = libs.versions.android.minSdk.get().toInteger()
         targetSdk = libs.versions.android.targetSdk.get().toInteger()
