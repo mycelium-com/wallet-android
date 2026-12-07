@@ -81,7 +81,57 @@ class AccountListAdapter(fragment: Fragment, private val mbwManager: MbwManager)
     }
 
     private fun refreshList(accountsGroupModels: List<AccountsGroupModel>) {
-        submitList(generateListView(accountsGroupModels))
+        expandGroupOf(pendingScrollAccountId, accountsGroupModels)
+        submitList(generateListView(accountsGroupModels)) { scrollToPendingAccount() }
+    }
+
+    private var recyclerView: RecyclerView? = null
+
+    // Account to bring into view once it shows up in the list. A freshly added account reaches the
+    // adapter only with the next accountsData update, and with many accounts it lands off screen.
+    private var pendingScrollAccountId: UUID? = null
+
+    override fun onAttachedToRecyclerView(recyclerView: RecyclerView) {
+        super.onAttachedToRecyclerView(recyclerView)
+        this.recyclerView = recyclerView
+    }
+
+    override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
+        super.onDetachedFromRecyclerView(recyclerView)
+        this.recyclerView = null
+    }
+
+    /** Scrolls to [accountId] now if it is listed, otherwise as soon as a list update brings it in. */
+    fun scrollToAccount(accountId: UUID) {
+        pendingScrollAccountId = accountId
+        listModel.accountsData.value?.let { groups ->
+            if (expandGroupOf(accountId, groups)) {
+                submitList(generateListView(groups)) { scrollToPendingAccount() }
+                return
+            }
+        }
+        scrollToPendingAccount()
+    }
+
+    /** Opens the collapsed group holding [accountId]; true if a group was expanded. */
+    private fun expandGroupOf(accountId: UUID?, groups: List<AccountsGroupModel>): Boolean {
+        accountId ?: return false
+        val group = groups.firstOrNull { g ->
+            g.getType() != GROUP_ARCHIVED_TITLE_TYPE &&
+                    g.accountsList.any { it is AccountViewModel && it.accountId == accountId }
+        } ?: return false
+        val title = group.getTitle(context)
+        if (pagePrefs.getBoolean(title, true)) return false
+        pagePrefs.edit().putBoolean(title, true).apply()
+        return true
+    }
+
+    private fun scrollToPendingAccount() {
+        val accountId = pendingScrollAccountId ?: return
+        val position = findPosition(accountId)
+        if (position < 0) return
+        pendingScrollAccountId = null
+        recyclerView?.post { recyclerView?.smoothScrollToPosition(position) }
     }
 
     private fun generateListView(accountsGroupsList: List<AccountsGroupModel>): List<AccountListItem> {

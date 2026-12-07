@@ -9,6 +9,7 @@ import androidx.fragment.app.DialogFragment
 import com.mycelium.wallet.MbwManager
 import com.mycelium.wallet.R
 import com.mycelium.wallet.databinding.DialogAddErc20TokenBinding
+import com.mycelium.wapi.wallet.Util
 import com.mycelium.wapi.wallet.erc20.coins.ERC20Token
 import com.mycelium.wapi.wallet.eth.EthAccount
 import java.util.*
@@ -36,7 +37,8 @@ class AddERC20TokenDialog : DialogFragment() {
         val mbwManager = MbwManager.getInstance(context)
         val ethAccount = if (ethAccountId != null) mbwManager.getWalletManager(false).getAccount(ethAccountId) else null
 
-        val supportedTokens = mbwManager.supportedERC20Tokens.values.toList().sortedBy { it.name }
+        val supportedTokens = mbwManager.supportedERC20Tokens.values.toList()
+            .sortedWith(compareBy<ERC20Token> { pinnedIndex(it) }.thenBy { it.name })
         val addedTokens = getAddedTokens(mbwManager, ethAccountId)
         val adapter = ERC20TokenAdapter(addedTokens)
         adapter.selectListener = {
@@ -65,6 +67,16 @@ class AddERC20TokenDialog : DialogFragment() {
         val width = (resources.displayMetrics.widthPixels * 0.90).toInt()
         val height = (resources.displayMetrics.heightPixels * 0.80).toInt()
         dialog?.window?.setLayout(width, height)
+    }
+
+    /** USDT, then USDC on top; every other token after them. Testnet "tUSDT20"/"tUSDC" match too. */
+    private fun pinnedIndex(token: ERC20Token): Int {
+        val symbol = Util.trimTestnetSymbolDecoration(Util.displaySymbol(token.symbol))
+        return PINNED_SYMBOLS.indexOf(symbol).let { if (it < 0) PINNED_SYMBOLS.size else it }
+    }
+
+    companion object {
+        private val PINNED_SYMBOLS = listOf("USDT", "USDC")
     }
 
     /**

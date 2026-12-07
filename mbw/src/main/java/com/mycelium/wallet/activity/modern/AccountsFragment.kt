@@ -200,6 +200,7 @@ class AccountsFragment : Fragment() {
                     _mbwManager!!.setSelectedAccount(accountid)
                 }
                 accountListAdapter!!.setFocusedAccountId(account.id)
+                accountListAdapter!!.scrollToAccount(account.id)
                 updateIncludingMenus()
                 if (account !is ColuAccount && account !is ERC20Account && account !is TRC20Account &&
                     !data.getBooleanExtra(AddAccountActivity.IS_UPGRADE, false)
